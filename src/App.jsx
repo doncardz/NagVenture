@@ -13,11 +13,8 @@ window.NV.App = function App({ api, data }) {
   const [activeTab, setActiveTab] = React.useState("home");
   const [categoryFilter, setCategoryFilter] = React.useState("Top Places");
   const [searchQuery, setSearchQuery] = React.useState("");
-  const [tripPlan, setTripPlan] = React.useState([
-    { destId: 4, selected: true }, // Underground Cemetery (#1)
-    { destId: 1, selected: true }, // Landing Point (#2)
-    { destId: 2, selected: true }, // Yambo Lake (#3)
-  ]);
+  // Always start with a freshly cleared Trip Plan on load/refresh
+  const [tripPlan, setTripPlan] = React.useState([]);
   const [selectedPlace, setSelectedPlace] = React.useState(null);
   const [itineraryOpen, setItineraryOpen] = React.useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
@@ -326,7 +323,13 @@ window.NV.App = function App({ api, data }) {
   const handleSaveItinerary = React.useCallback(async (record) => {
     const saved = await runWithLoader(() => api.saveItinerary(record));
     setSavedItineraries((prev) => [saved, ...prev]);
-    showToast("Saved custom itinerary!");
+    showToast(`Saved "${saved.tripName}" to Saved Trips!`);
+  }, [api, runWithLoader, showToast]);
+
+  const handleDeleteItinerary = React.useCallback(async (id) => {
+    await runWithLoader(() => api.deleteItinerary(id));
+    setSavedItineraries((prev) => prev.filter((t) => t.id !== id));
+    showToast("Deleted saved itinerary");
   }, [api, runWithLoader, showToast]);
 
   const selectedIds = React.useMemo(
@@ -368,10 +371,12 @@ window.NV.App = function App({ api, data }) {
       <main className="w-full">
         {activeTab === "home" && (
           <HomeTab
+            places={places}
             placesCount={places.length || 26}
             selectedPlanCount={selectedIds.length}
             onSwitchTab={handleSwitchTab}
             onJumpExploreCategory={handleJumpExploreCategory}
+            onOpenDetail={setSelectedPlace}
             onOpenItinerary={() => setItineraryOpen(true)}
             musicState={musicState}
             onToggleMusicMute={handleToggleMusicMute}
@@ -405,8 +410,9 @@ window.NV.App = function App({ api, data }) {
           <AboutTab
             places={places}
             savedItineraries={savedItineraries}
-            onAddPlace={handleAddPlace}
-            onDeletePlace={handleDeletePlace}
+            onDeleteItinerary={handleDeleteItinerary}
+            onOpenItinerary={() => setItineraryOpen(true)}
+            onJumpExplore={() => handleSwitchTab("explore")}
           />
         )}
       </main>
@@ -420,14 +426,18 @@ window.NV.App = function App({ api, data }) {
         fallbackImg={OFFLINE_FALLBACK_IMG}
       />
 
-      {/* Map-Free Custom Itinerary Modal */}
+      {/* Simple 3-Step Custom Tourist Itinerary Modal */}
       <ItineraryModal
         open={itineraryOpen}
         onClose={() => setItineraryOpen(false)}
-        origins={ORIGINS}
+        places={places}
         selectedIds={selectedIds}
+        savedItineraries={savedItineraries}
         onSaveItinerary={handleSaveItinerary}
-        generateItineraryFn={api.generateItinerary}
+        onDeleteItinerary={handleDeleteItinerary}
+        onJumpExplore={() => handleSwitchTab("explore")}
+        onNotify={showToast}
+        api={api}
       />
     </div>
   );

@@ -70,7 +70,7 @@ window.NV.Navbar = function Navbar({
           <div className="flex-1 bg-earth" />
         </div>
 
-        <div className="nav-surface bg-white/88 backdrop-blur-xl border-b border-sage/85 shadow-[0_6px_24px_rgba(101,77,62,0.08)] transition-colors duration-500 ease-in-out">
+        <div className="nav-surface bg-white/95 backdrop-blur-xl border-b border-sage/85 shadow-[0_6px_24px_rgba(101,77,62,0.07)] transition-colors duration-500 ease-in-out">
           <div className="w-full px-4 sm:px-6 lg:px-12 py-2 flex items-center justify-between gap-3">
             {/* Left: Transparent Brand Wordmark Logo + Live Town Pill */}
             <button

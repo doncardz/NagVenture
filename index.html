@@ -52,7 +52,7 @@
   </script>
 
   <!-- Custom Animations, View Transitions Dark Mode & Responsive Rules -->
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261209i" />
   <link rel="preload" as="image" href="./images/nv-loader.png" />
   <link rel="preload" as="image" href="./images/nv-loader-dark.png" />
 
@@ -75,10 +75,10 @@
   <!-- React Application Root -->
   <div id="root"></div>
 
-  <!-- 1. Backend-Ready ES Modules: Mock Data + API Service Layer -->
+  <!-- 1. Backend-Ready ES Modules: Places Data + API Service Layer -->
   <script type="module">
-    import * as data from './src/data/placesData.js';
-    import * as api from './src/services/api.js';
+    import * as data from './src/data/placesData.js?v=20261209f';
+    import * as api from './src/services/api.js?v=20261209f';
 
     window.__NV_MODULES__ = { api, data };
     if (typeof window.__MOUNT_NAGVENTURE__ === 'function') {
@@ -88,13 +88,14 @@
 
   <!-- 2. Modular React Components -->
   <script type="text/babel" src="./src/components/Icons.jsx"></script>
-  <script type="text/babel" src="./src/components/Navbar.jsx"></script>
+  <script type="text/babel" src="./src/components/Navbar.jsx?v=20261209i"></script>
   <script type="text/babel" src="./src/components/PlaceDetailModal.jsx"></script>
-  <script type="text/babel" src="./src/components/ItineraryModal.jsx"></script>
-  <script type="text/babel" src="./src/components/HomeTab.jsx"></script>
-  <script type="text/babel" src="./src/components/ExploreTab.jsx"></script>
-  <script type="text/babel" src="./src/components/AboutTab.jsx"></script>
-  <script type="text/babel" src="./src/App.jsx"></script>
+  <script type="text/babel" src="./src/components/ItineraryModal.jsx?v=20261209i"></script>
+  <script type="text/babel" src="./src/components/RouletteSection.jsx?v=20261209h"></script>
+  <script type="text/babel" src="./src/components/HomeTab.jsx?v=20261209h"></script>
+  <script type="text/babel" src="./src/components/ExploreTab.jsx?v=20261209i"></script>
+  <script type="text/babel" src="./src/components/AboutTab.jsx?v=20261209g"></script>
+  <script type="text/babel" src="./src/App.jsx?v=20261209i"></script>
 
   <!-- 3. Safe Mount Bootstrap (Waits for Both ES Modules and JSX Components) -->
   <script type="text/babel">

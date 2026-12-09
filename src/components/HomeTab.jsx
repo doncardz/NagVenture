@@ -4,10 +4,12 @@
 window.NV = window.NV || {};
 
 window.NV.HomeTab = function HomeTab({
+  places,
   placesCount,
   selectedPlanCount,
   onSwitchTab,
   onJumpExploreCategory,
+  onOpenDetail,
   onOpenItinerary,
   musicState,
   onToggleMusicMute,
@@ -18,7 +20,7 @@ window.NV.HomeTab = function HomeTab({
   historyChapters,
   fallbackImg,
 }) {
-  const { BanderitasSvg, SpeakerIcon } = window.NV;
+  const { BanderitasSvg, SpeakerIcon, RouletteSection } = window.NV;
 
   // --- 5-Slide Hero Slideshow (Auto-advances every 5 seconds with Ken Burns zoom) ---
   const [slideIdx, setSlideIdx] = React.useState(0);
@@ -390,7 +392,7 @@ window.NV.HomeTab = function HomeTab({
     <div className="tab-panel active">
       {/* Fixed Right-Side Section Progress Dots */}
       <nav id="homeStoryRail" className="story-rail" aria-label="Home sections">
-        {["Welcome", "Town History", "Traveler Preview"].map((label, idx) => (
+        {["Welcome", "Town History", "Traveler Preview", "Saan Tayo?"].map((label, idx) => (
           <button
             key={label}
             type="button"
@@ -800,12 +802,26 @@ window.NV.HomeTab = function HomeTab({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button type="button" onClick={() => scrollToSection(0)} className="px-4 py-2.5 rounded-full bg-cream/15 border border-sage text-cream text-xs font-semibold hover:bg-cream/25 transition">↑ Back to Welcome</button>
+              <button type="button" onClick={() => scrollToSection(3)} className="px-4 py-2.5 rounded-full bg-cream/15 border border-sage text-cream text-xs font-semibold hover:bg-cream/25 transition">Can&apos;t Decide? Spin Roulette ↓</button>
               <button type="button" onClick={onOpenItinerary} className="px-4 py-2.5 rounded-full bg-sage text-earth text-xs font-bold hover:bg-cream transition">Create Itinerary</button>
               <button type="button" onClick={() => onSwitchTab("explore")} className="px-5 py-2.5 rounded-full bg-moss text-white text-xs font-bold shadow hover:brightness-95 transition">Start Exploring →</button>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ===== SECTION 4: "SAAN TAYO?" ROULETTE (LOCALS' MINI FEATURE) ===== */}
+      <section
+        id="home-roulette"
+        ref={(el) => { sectionRefs.current[3] = el; }}
+        aria-label="Saan Tayo Roulette"
+        className={`home-story-section roulette-section ${sectionStateClass(3)} w-full min-h-[calc(100vh-70px)] px-5 md:px-8 lg:px-12 py-8 flex flex-col justify-center`}
+      >
+        <RouletteSection
+          places={places}
+          onOpenDetail={onOpenDetail}
+          onBackToTop={() => scrollToSection(0)}
+        />
       </section>
     </div>
   );

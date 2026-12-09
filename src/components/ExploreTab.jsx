@@ -132,7 +132,7 @@ window.NV.ExploreTab = function ExploreTab({
   const renderPlaceCard = (p, idx) => {
     const inPlan = inPlanSet.has(p.id);
     const delayMs = Math.min((idx % 6) * 60, 300);
-    const photoCount = Array.isArray(p.gallery) ? Math.min(p.gallery.length, 3) : 1;
+    const photoCount = Array.isArray(p.gallery) ? p.gallery.length : 1;
     const hasRank = p.rank === 1 || p.rank === 2 || p.rank === 3;
 
     return (
@@ -148,6 +148,7 @@ window.NV.ExploreTab = function ExploreTab({
             src={p.image}
             alt={p.name}
             loading="lazy"
+            referrerPolicy="no-referrer"
             style={{ objectPosition: p.photoPos || "center center" }}
             onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
@@ -186,7 +187,7 @@ window.NV.ExploreTab = function ExploreTab({
             </h3>
 
             {/* Category-Specific Highlight */}
-            <div className="px-3.5 py-2 rounded-2xl bg-moss/10 border border-moss/35">
+            <div className="card-highlight-tile px-3.5 py-2.5 rounded-2xl bg-moss/10 border border-moss/30">
               <div className="text-[10px] font-bold uppercase tracking-wider text-moss">
                 {p.highlightLabel}
               </div>
@@ -197,28 +198,28 @@ window.NV.ExploreTab = function ExploreTab({
 
             {/* Best Time & Best Month Grid */}
             <div className="grid grid-cols-2 gap-2">
-              <div className="px-3 py-2 rounded-2xl bg-cream/90 border border-sage">
+              <div className="card-time-tile px-3 py-2 rounded-2xl bg-cream/90 border border-sage">
                 <div className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-moss">
                   <ClockIcon className="w-3 h-3" />
                   <span>Best Time</span>
                 </div>
-                <div className="text-[11.5px] font-bold text-earth mt-0.5 leading-snug">
-                  {p.bestTime || "8:00 AM – 4:00 PM"}
+                <div className="text-[11.5px] font-bold text-earth mt-0.5 leading-snug line-clamp-2">
+                  {p.bestTimeShort || p.bestTime || "8:00 AM – 4:00 PM"}
                 </div>
               </div>
-              <div className="px-3 py-2 rounded-2xl bg-cream/90 border border-sage">
+              <div className="card-time-tile px-3 py-2 rounded-2xl bg-cream/90 border border-sage">
                 <div className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-moss">
                   <CalendarIcon className="w-3 h-3" />
                   <span>Best Month</span>
                 </div>
-                <div className="text-[11.5px] font-bold text-earth mt-0.5 leading-snug">
-                  {p.bestMonth || "Nov – May"}
+                <div className="text-[11.5px] font-bold text-earth mt-0.5 leading-snug line-clamp-2">
+                  {p.bestMonthShort || p.bestMonth || "Nov – May"}
                 </div>
               </div>
             </div>
 
             {/* Visitor Expectations Callout */}
-            <div className="p-3 rounded-2xl bg-cream/75 border border-sage/90">
+            <div className="card-expect-tile p-3 rounded-2xl bg-cream/75 border border-sage/85">
               <div className="text-[10px] font-bold uppercase tracking-wider text-earth/75 mb-0.5">What to expect:</div>
               <p className="text-xs text-earth/90 leading-relaxed line-clamp-2">{p.expectation}</p>
             </div>
@@ -282,7 +283,7 @@ window.NV.ExploreTab = function ExploreTab({
         <div ref={filterShellRef} id="exploreFilterShell" className="lanzones-filter-shell sticky top-[76px] z-30">
           <LanzonesGarlands />
 
-          <div className="lanzones-filter-inner relative z-[2] rounded-[24px] sm:rounded-[26px] bg-white/82 backdrop-blur-xl border border-sage/95 shadow-[0_12px_32px_rgba(101,77,62,0.11)] px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4 transition-colors duration-500">
+          <div className="lanzones-filter-inner relative z-[2] rounded-[24px] sm:rounded-[26px] bg-white/95 backdrop-blur-xl border border-sage/90 shadow-[0_12px_32px_rgba(101,77,62,0.09)] px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4 transition-colors duration-500">
             <div id="categoryFilterBar" className="flex items-center flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible gap-2 pb-0.5 md:pb-0 -mx-1 px-1">
               {categories.map((cat) => {
                 const active = categoryFilter === cat.key;
@@ -419,8 +420,18 @@ window.NV.ExploreTab = function ExploreTab({
 
             <div className="flex flex-col gap-2.5 max-h-[45vh] lg:max-h-[420px] overflow-y-auto pr-1">
               {tripPlan.length === 0 ? (
-                <div className="text-xs text-cream/85 text-center px-4 py-6 rounded-2xl bg-cream/10 border border-sage/40">
-                  Tap "+ Add to Plan" on any place to start building your Nagcarlan trip!
+                <div className="text-xs text-cream/90 text-center px-5 py-7 rounded-2xl bg-cream/10 border border-dashed border-sage/55 flex flex-col items-center gap-2">
+                  <span className="w-10 h-10 rounded-full bg-cream/15 border border-sage/45 flex items-center justify-center text-sage" aria-hidden="true">
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                      <rect x="9" y="3" width="6" height="4" rx="1" />
+                      <path d="M12 11v6M9 14h6" />
+                    </svg>
+                  </span>
+                  <div className="font-serif text-sm font-bold text-cream">Your itinerary is empty</div>
+                  <p className="text-[11.5px] text-cream/80 leading-relaxed">
+                    Tap <strong>+ Add to Plan</strong> on any Nagcarlan spot to start building your custom route.
+                  </p>
                 </div>
               ) : (
                 tripPlan.map((it) => {
@@ -430,7 +441,7 @@ window.NV.ExploreTab = function ExploreTab({
                   return (
                     <div
                       key={dest.id}
-                      className={`rounded-2xl bg-cream/12 backdrop-blur-sm border border-sage/45 p-3.5 flex flex-col gap-2 transition ${it.selected ? "" : "opacity-50"}`}
+                      className={`rounded-2xl bg-cream/15 backdrop-blur-sm border border-sage/45 p-3.5 flex flex-col gap-2 transition ${it.selected ? "" : "opacity-50"}`}
                     >
                       <div className="flex items-start justify-between gap-2.5">
                         <div className="flex items-start gap-2.5 min-w-0">
@@ -458,7 +469,7 @@ window.NV.ExploreTab = function ExploreTab({
                       <div className="flex items-center justify-between gap-2 pl-6 text-[11px]">
                         <span className="inline-flex items-center gap-1 text-cream/80 truncate">
                           <ClockIcon className="w-3 h-3 text-sage" />
-                          <span className="truncate">{dest.bestTime}</span>
+                          <span className="truncate">{dest.bestTimeShort || dest.bestTime}</span>
                         </span>
                         <button
                           type="button"

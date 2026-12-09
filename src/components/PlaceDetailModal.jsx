@@ -17,7 +17,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
 
   const gallery = React.useMemo(() => {
     if (!place || !Array.isArray(place.gallery)) return [];
-    return place.gallery.slice(0, 3);
+    return place.gallery;
   }, [place]);
 
   React.useEffect(() => {
@@ -65,6 +65,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
             key={activePhoto.url + String(selectedGalleryIdx)}
             src={activePhoto.url}
             alt={activePhoto.caption || place.name}
+            referrerPolicy="no-referrer"
             style={{ objectPosition: activePhoto.pos || place.photoPos || "center center" }}
             onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
             className="modal-hero-img modal-photo-fade w-full h-full object-cover"
@@ -133,51 +134,65 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
 
         {/* Smoothly Scrollable Body Content */}
         <div className="p-6 sm:p-7 flex flex-col gap-5">
-          {/* Category-Specific Highlight Banner */}
+          {/* 1. Description */}
+          <p className="modal-stagger-1 text-sm text-earth/90 leading-relaxed">{place.description}</p>
+
+          {/* 2. Scenic Highlight / Category-Specific Highlight Banner */}
           <div className="modal-stagger-1 rounded-2xl bg-moss/15 border border-moss/40 px-4 py-3.5 flex items-start gap-3">
             <span className="w-9 h-9 rounded-xl bg-moss text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
               <CategoryIcon category={place.category} className="w-4 h-4" />
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-moss">
                 {place.highlightLabel}
               </div>
-              <div className="font-serif text-base sm:text-lg font-bold text-earth leading-snug mt-0.5">
+              <div className="text-xs sm:text-[13.5px] font-semibold text-earth leading-relaxed mt-1">
                 {place.highlightValue}
               </div>
             </div>
           </div>
 
-          <p className="modal-stagger-1 text-sm text-earth/85 leading-relaxed">{place.description}</p>
-
-          {/* What Visitors Can Expect */}
-          <div className="modal-stagger-2 rounded-2xl bg-cream/90 border border-sage p-4">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-moss mb-1">
-              ✦ What Visitors Can Expect Here
-            </div>
-            <p className="text-xs sm:text-[13px] text-earth leading-relaxed">{place.expectation}</p>
-          </div>
-
-          {/* Visit Guide Info Tiles (Best Time, Best Month, Route Zone — ZERO Fees) */}
-          <div className="modal-stagger-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div className="rounded-2xl bg-cream/75 border border-sage p-3.5">
+          {/* 3 & 4. Best Time to Visit + Best Month to Visit (Generous 2-Column Layout) */}
+          <div className="modal-stagger-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-cream/75 border border-sage p-4">
               <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-moss">
                 <ClockIcon className="w-3.5 h-3.5" />
-                <span>Best Time to Go</span>
+                <span>Best Time to Visit</span>
               </div>
-              <div className="text-xs font-bold text-earth mt-1">{place.bestTime || "8:00 AM – 4:00 PM"}</div>
+              <p className="text-xs sm:text-[13px] font-medium text-earth leading-relaxed mt-1.5">
+                {place.bestTime || "8:00 AM – 4:00 PM"}
+              </p>
             </div>
-            <div className="rounded-2xl bg-cream/75 border border-sage p-3.5">
+            <div className="rounded-2xl bg-cream/75 border border-sage p-4">
               <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-moss">
                 <CalendarIcon className="w-3.5 h-3.5" />
                 <span>Best Month to Visit</span>
               </div>
-              <div className="text-xs font-bold text-earth mt-1">{place.bestMonth || "Nov – May"}</div>
+              <p className="text-xs sm:text-[13px] font-medium text-earth leading-relaxed mt-1.5">
+                {place.bestMonth || "Nov – May"}
+              </p>
             </div>
-            <div className="rounded-2xl bg-cream/75 border border-sage p-3.5">
-              <div className="text-[10.5px] font-bold uppercase tracking-wider text-earth/70">Route Zone</div>
-              <div className="text-xs font-bold text-earth mt-1">{place.routeZone}</div>
+          </div>
+
+          {/* 5. What to Expect (Numbered List when provided, clean paragraph fallback otherwise) */}
+          <div className="modal-stagger-2 rounded-2xl bg-cream/90 border border-sage p-4 sm:p-5">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-moss mb-2">
+              ✦ What to Expect
             </div>
+            {Array.isArray(place.expectationList) && place.expectationList.length > 0 ? (
+              <ol className="flex flex-col gap-2.5">
+                {place.expectationList.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-earth leading-relaxed">
+                    <span className="w-5 h-5 rounded-full bg-moss text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="text-xs sm:text-[13px] text-earth leading-relaxed">{place.expectation}</p>
+            )}
           </div>
 
           {/* Interactive Mini Gallery Section — Strictly Extra Photos of This Spot */}
@@ -188,11 +203,19 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
                   Mini Gallery · Tap photo to preview
                 </span>
                 <span className="text-[11px] font-semibold text-moss">
-                  {gallery.length} extra {gallery.length === 1 ? "photo" : "photos"}
+                  {gallery.length} {gallery.length === 1 ? "photo" : "photos"}
                 </span>
               </div>
 
-              <div className={`grid gap-3 ${gallery.length === 1 ? "grid-cols-1" : gallery.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+              <div className={`grid gap-3 ${
+                gallery.length === 1
+                  ? "grid-cols-1"
+                  : gallery.length === 2
+                  ? "grid-cols-2"
+                  : gallery.length >= 4
+                  ? "grid-cols-2 sm:grid-cols-4"
+                  : "grid-cols-3"
+              }`}>
                 {gallery.map((item, idx) => {
                   const isSelected = idx === selectedGalleryIdx;
                   return (
@@ -210,6 +233,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
                         <img
                           src={item.url}
                           alt={item.caption || `${place.name} photo ${idx + 1}`}
+                          referrerPolicy="no-referrer"
                           style={{ objectPosition: item.pos || "center center" }}
                           onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -232,10 +256,14 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
 
           {/* Footer Action Bar (Recommended Visit Window — ZERO Fees) */}
           <div className="modal-stagger-4 rounded-2xl bg-cream border border-sage p-4 flex flex-wrap items-center justify-between gap-4">
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-earth/70">Recommended Visit Window</div>
-              <div className="font-serif text-lg sm:text-xl font-bold text-earth mt-0.5">{place.bestTime || "8:00 AM – 4:00 PM"}</div>
-              <div className="text-xs font-medium text-moss">{place.bestMonth || "Nov – May"} · {place.barangay}</div>
+              <div className="font-serif text-base sm:text-lg font-bold text-earth mt-0.5">
+                {place.bestTimeShort || place.bestTime || "8:00 AM – 4:00 PM"}
+              </div>
+              <div className="text-xs font-medium text-moss truncate">
+                {place.bestMonthShort || place.bestMonth || "Nov – May"} · {place.barangay}
+              </div>
             </div>
 
             <button
