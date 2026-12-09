@@ -1,0 +1,14 @@
+# Compiled Java class files
+*.class
+*.jar
+*.war
+
+# Local SQLite database files (optional: comment out if you want to track seed DB)
+*.db-journal
+*.db-wal
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

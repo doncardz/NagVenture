@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NagVenture — Mabuhay Nagcarlangin! Tourist Itinerary Planner</title>
+
+  <!-- Brand Fonts: Fraunces (Display Serif) + Inter (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Apply Saved Warm Espresso Dark Mode Immediately (Zero Flash) -->
+  <script>
+    if (localStorage.getItem('nagventure_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <!-- Tailwind CSS via CDN + NagVenture Earth & Heritage + Warm Espresso Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            earth:    '#654D3E',
+            moss:     '#8D9059',
+            sage:     '#C5C598',
+            cream:    '#F5EECD',
+            espresso: '#1C1613',
+            roast:    '#28201B',
+            cocoa:    '#3B2F27',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans:  ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            card:  '0 6px 20px rgba(101, 77, 62, 0.08)',
+            hover: '0 16px 32px rgba(101, 77, 62, 0.15)',
+            sheet: '0 20px 44px rgba(101, 77, 62, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Animations, View Transitions Dark Mode & Responsive Rules -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- React 18 + ReactDOM 18 + Babel Standalone (Works Instantly on Live Server) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-cream text-earth font-sans antialiased overflow-x-hidden selection:bg-moss selection:text-white transition-colors duration-500 ease-in-out">
+
+  <!-- React Application Root -->
+  <div id="root"></div>
+
+  <!-- 1. Backend-Ready ES Modules: Mock Data + API Service Layer -->
+  <script type="module">
+    import * as data from './src/data/placesData.js';
+    import * as api from './src/services/api.js';
+
+    window.__NV_MODULES__ = { api, data };
+    if (typeof window.__MOUNT_NAGVENTURE__ === 'function') {
+      window.__MOUNT_NAGVENTURE__();
+    }
+  </script>
+
+  <!-- 2. Modular React Components -->
+  <script type="text/babel" src="./src/components/Icons.jsx"></script>
+  <script type="text/babel" src="./src/components/Navbar.jsx"></script>
+  <script type="text/babel" src="./src/components/PlaceDetailModal.jsx"></script>
+  <script type="text/babel" src="./src/components/ItineraryModal.jsx"></script>
+  <script type="text/babel" src="./src/components/HomeTab.jsx"></script>
+  <script type="text/babel" src="./src/components/ExploreTab.jsx"></script>
+  <script type="text/babel" src="./src/components/AboutTab.jsx"></script>
+  <script type="text/babel" src="./src/App.jsx"></script>
+
+  <!-- 3. Safe Mount Bootstrap (Waits for Both ES Modules and JSX Components) -->
+  <script type="text/babel">
+    window.__MOUNT_NAGVENTURE__ = function mountNagVenture() {
+      if (window.__NV_MOUNTED__ || !window.__NV_MODULES__ || !window.NV?.App) return;
+      window.__NV_MOUNTED__ = true;
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      const { api, data } = window.__NV_MODULES__;
+      root.render(<window.NV.App api={api} data={data} />);
+    };
+    window.__MOUNT_NAGVENTURE__();
+  </script>
+</body>
+</html>
