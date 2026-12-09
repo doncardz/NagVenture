@@ -670,6 +670,10 @@ html.dark .bg-white\/75 {
   background-color: rgba(39, 31, 26, 0.94) !important;
 }
 
+html.dark .modal-card-spring {
+  background-color: #241C17 !important;
+}
+
 html.dark .lanzones-filter-shell.is-scrolled .lanzones-filter-inner {
   background: rgba(36, 29, 24, 0.96) !important;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
@@ -769,6 +773,122 @@ html.dark #musicSettingsPopover {
   background: #28201B !important;
   color: #F5EECD !important;
   border-color: #4F3F35 !important;
+}
+
+/* ==================== 10. FROSTED BLUR NV MONOGRAM LOADING OVERLAY ==================== */
+.nv-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 238, 205, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.38s ease,
+    backdrop-filter 0.38s ease,
+    -webkit-backdrop-filter 0.38s ease;
+}
+
+html.dark .nv-loading-overlay {
+  background: rgba(28, 22, 19, 0.62);
+}
+
+.nv-loading-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+}
+
+.nv-loader-stage {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+
+.nv-loading-overlay.is-hidden .nv-loader-stage {
+  transform: scale(0.92);
+  opacity: 0;
+}
+
+.nv-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2.5px solid rgba(141, 144, 89, 0.22);
+  border-top-color: #8D9059;
+  border-right-color: rgba(101, 77, 62, 0.45);
+  animation: nvRingSpin 1.15s cubic-bezier(0.55, 0.2, 0.45, 0.8) infinite;
+}
+
+html.dark .nv-loader-ring {
+  border-color: rgba(197, 197, 152, 0.16);
+  border-top-color: #8D9059;
+  border-right-color: rgba(245, 238, 205, 0.55);
+}
+
+.nv-loader-logo {
+  width: 118px;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 22px rgba(101, 77, 62, 0.22));
+  animation: nvLogoBreathe 1.8s ease-in-out infinite;
+}
+
+html.dark .nv-loader-logo {
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+}
+
+.nv-loader-light { display: block; }
+.nv-loader-dark  { display: none; }
+html.dark .nv-loader-light { display: none; }
+html.dark .nv-loader-dark  { display: block; }
+
+@keyframes nvRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nvLogoBreathe {
+  0%, 100% { transform: translateY(0) scale(0.97); opacity: 0.94; }
+  50%      { transform: translateY(-4px) scale(1.03); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .nv-loader-stage { width: 152px; height: 152px; }
+  .nv-loader-logo  { width: 100px; }
+}
+
+/* ==================== 11. TOP PLACES TROPHY RANK BADGES (GOLD / SILVER / BRONZE) ==================== */
+.rank-badge-1 {
+  background: linear-gradient(135deg, #D4A12A 0%, #B38118 100%);
+  color: #FFFDF5;
+  border: 1px solid rgba(255, 245, 210, 0.72);
+  box-shadow: 0 4px 12px rgba(138, 97, 14, 0.36);
+}
+.rank-badge-2 {
+  background: linear-gradient(135deg, #8F99A1 0%, #6A737B 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(240, 244, 248, 0.72);
+  box-shadow: 0 4px 12px rgba(70, 78, 86, 0.34);
+}
+.rank-badge-3 {
+  background: linear-gradient(135deg, #B87643 0%, #8F562B 100%);
+  color: #FFF9F2;
+  border: 1px solid rgba(248, 224, 200, 0.68);
+  box-shadow: 0 4px 12px rgba(114, 65, 28, 0.36);
 }
 
 html.dark .story-rail-pip {

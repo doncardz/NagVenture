@@ -53,6 +53,8 @@
 
   <!-- Custom Animations, View Transitions Dark Mode & Responsive Rules -->
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="preload" as="image" href="./images/nv-loader.png" />
+  <link rel="preload" as="image" href="./images/nv-loader-dark.png" />
 
   <!-- React 18 + ReactDOM 18 + Babel Standalone (Works Instantly on Live Server) -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -60,6 +62,15 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body class="bg-cream text-earth font-sans antialiased overflow-x-hidden selection:bg-moss selection:text-white transition-colors duration-500 ease-in-out">
+
+  <!-- Frosted Blur Loading Overlay (Shown ONLY while page or async data is loading) -->
+  <div id="nvLoadingOverlay" class="nv-loading-overlay" role="status" aria-live="polite" aria-label="Loading NagVenture">
+    <div class="nv-loader-stage">
+      <div class="nv-loader-ring" aria-hidden="true"></div>
+      <img src="./images/nv-loader.png" alt="NagVenture" class="nv-loader-logo nv-loader-light" />
+      <img src="./images/nv-loader-dark.png" alt="NagVenture" class="nv-loader-logo nv-loader-dark" />
+    </div>
+  </div>
 
   <!-- React Application Root -->
   <div id="root"></div>
@@ -95,6 +106,13 @@
       root.render(<window.NV.App api={api} data={data} />);
     };
     window.__MOUNT_NAGVENTURE__();
+    // Safety fallback: ensure overlay never stays stuck if a script fails to load
+    setTimeout(function () {
+      var overlay = document.getElementById('nvLoadingOverlay');
+      if (overlay && !overlay.classList.contains('is-hidden') && !window.__NV_LOADING_ACTIVE__) {
+        overlay.classList.add('is-hidden');
+      }
+    }, 4500);
   </script>
 </body>
 </html>

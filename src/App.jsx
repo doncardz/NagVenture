@@ -11,12 +11,12 @@ window.NV.App = function App({ api, data }) {
   const [places, setPlaces] = React.useState([]);
   const [savedItineraries, setSavedItineraries] = React.useState([]);
   const [activeTab, setActiveTab] = React.useState("home");
-  const [categoryFilter, setCategoryFilter] = React.useState("Tourist Spot");
+  const [categoryFilter, setCategoryFilter] = React.useState("Top Places");
   const [searchQuery, setSearchQuery] = React.useState("");
   const [tripPlan, setTripPlan] = React.useState([
-    { destId: 1, selected: true }, // Landing Point
-    { destId: 3, selected: true }, // Bunga Falls
-    { destId: 4, selected: true }, // Underground Cemetery
+    { destId: 4, selected: true }, // Underground Cemetery (#1)
+    { destId: 1, selected: true }, // Landing Point (#2)
+    { destId: 2, selected: true }, // Yambo Lake (#3)
   ]);
   const [selectedPlace, setSelectedPlace] = React.useState(null);
   const [itineraryOpen, setItineraryOpen] = React.useState(false);
@@ -33,11 +33,46 @@ window.NV.App = function App({ api, data }) {
     toastTimerRef.current = setTimeout(() => setToastMsg(""), 2500);
   }, []);
 
-  // Load initial data via src/services/api.js
+  // --- Real Loading Overlay Controller (Shown ONLY while actually loading) ---
+  const setGlobalLoading = React.useCallback((visible) => {
+    window.__NV_LOADING_ACTIVE__ = visible;
+    const el = document.getElementById("nvLoadingOverlay");
+    if (!el) return;
+    el.classList.toggle("is-hidden", !visible);
+  }, []);
+
+  // Shows the blurred NV loader only when an async request actually takes >120ms
+  const runWithLoader = React.useCallback(async (asyncTask) => {
+    let shown = false;
+    const timer = setTimeout(() => {
+      shown = true;
+      setGlobalLoading(true);
+    }, 120);
+    try {
+      return await asyncTask();
+    } finally {
+      clearTimeout(timer);
+      if (shown) setGlobalLoading(false);
+    }
+  }, [setGlobalLoading]);
+
+  // Load initial data via src/services/api.js and release the boot loading overlay when ready
   React.useEffect(() => {
-    api.getPlaces().then(setPlaces);
-    api.getSavedItineraries().then(setSavedItineraries);
-  }, [api]);
+    let cancelled = false;
+    Promise.all([api.getPlaces(), api.getSavedItineraries()])
+      .then(([loadedPlaces, loadedItineraries]) => {
+        if (cancelled) return;
+        setPlaces(loadedPlaces);
+        setSavedItineraries(loadedItineraries);
+      })
+      .finally(() => {
+        if (cancelled) return;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setGlobalLoading(false));
+        });
+      });
+    return () => { cancelled = true; };
+  }, [api, setGlobalLoading]);
 
   // --- Smooth Dark Mode Toggle with View Transitions Circular Reveal ---
   const handleToggleTheme = React.useCallback((buttonRect) => {
@@ -251,47 +286,48 @@ window.NV.App = function App({ api, data }) {
   const handleAddPlace = React.useCallback(async (form) => {
     const classMap = { "Tourist Spot": "TouristSpot", "Coffee Shop": "CoffeeShop", "Restaurant": "Restaurant", "Resort": "Resort" };
     const defaultImg = CATEGORY_DEFAULT_PHOTOS[form.category] || OFFLINE_FALLBACK_IMG;
-    const numericFee = parseInt(form.fee.replace(/[^\d]/g, ""), 10);
-    const created = await api.addPlace({
-      id: Date.now(),
-      oopClass: classMap[form.category] || "Place",
-      name: form.name,
-      category: form.category,
-      barangay: form.barangay,
-      fee: form.fee,
-      unitPrice: Number.isFinite(numericFee) ? numericFee : 0,
-      openingHours: form.openingHours,
-      routeZone: "Nagcarlan Local Route",
-      highlightLabel: form.highlightLabel,
-      highlightValue: form.highlightValue,
-      expectation: form.expectation,
-      description: form.expectation,
-      image: defaultImg,
-      photoPos: "center center",
-      latitude: 14.1364 + (Math.random() - 0.5) * 0.015,
-      longitude: 121.4162 + (Math.random() - 0.5) * 0.015,
-      gallery: [
-        { url: defaultImg, caption: form.name },
-        { url: "./images/nagcarlan-sunset.jpg", caption: "Nagcarlan Horizon" },
-        { url: "./images/nagcarlan-church.jpg", caption: "Town Center Nearby" },
-      ],
-    });
+    const created = await runWithLoader(() =>
+      api.addPlace({
+        id: Date.now(),
+        oopClass: classMap[form.category] || "Place",
+        rank: null,
+        name: form.name,
+        category: form.category,
+        barangay: form.barangay,
+        bestTime: form.bestTime || (form.category === "Coffee Shop" ? "3:00 PM – 10:00 PM" : "8:00 AM – 4:00 PM"),
+        bestMonth: form.bestMonth || "Nov – May",
+        routeZone: "Nagcarlan Local Route",
+        highlightLabel: form.highlightLabel,
+        highlightValue: form.highlightValue,
+        expectation: form.expectation,
+        description: form.expectation,
+        image: defaultImg,
+        photoPos: "center center",
+        latitude: 14.1364 + (Math.random() - 0.5) * 0.015,
+        longitude: 121.4162 + (Math.random() - 0.5) * 0.015,
+        gallery: [
+          { url: defaultImg, caption: form.name },
+          { url: "./images/nagcarlan-sunset.jpg", caption: "Nagcarlan Horizon" },
+          { url: "./images/nagcarlan-church.jpg", caption: "Town Center Nearby" },
+        ],
+      })
+    );
     setPlaces((prev) => [...prev, created]);
     showToast(`Added "${created.name}" to NagVenture!`);
-  }, [api, CATEGORY_DEFAULT_PHOTOS, OFFLINE_FALLBACK_IMG, showToast]);
+  }, [api, runWithLoader, CATEGORY_DEFAULT_PHOTOS, OFFLINE_FALLBACK_IMG, showToast]);
 
   const handleDeletePlace = React.useCallback(async (id) => {
-    await api.deletePlace(id);
+    await runWithLoader(() => api.deletePlace(id));
     setPlaces((prev) => prev.filter((p) => p.id !== id));
     setTripPlan((prev) => prev.filter((it) => it.destId !== id));
     showToast("Removed destination");
-  }, [api, showToast]);
+  }, [api, runWithLoader, showToast]);
 
   const handleSaveItinerary = React.useCallback(async (record) => {
-    const saved = await api.saveItinerary(record);
+    const saved = await runWithLoader(() => api.saveItinerary(record));
     setSavedItineraries((prev) => [saved, ...prev]);
     showToast("Saved custom itinerary!");
-  }, [api, showToast]);
+  }, [api, runWithLoader, showToast]);
 
   const selectedIds = React.useMemo(
     () => tripPlan.filter((it) => it.selected).map((it) => it.destId),
@@ -332,7 +368,7 @@ window.NV.App = function App({ api, data }) {
       <main className="w-full">
         {activeTab === "home" && (
           <HomeTab
-            placesCount={places.length || 25}
+            placesCount={places.length || 26}
             selectedPlanCount={selectedIds.length}
             onSwitchTab={handleSwitchTab}
             onJumpExploreCategory={handleJumpExploreCategory}
@@ -390,7 +426,6 @@ window.NV.App = function App({ api, data }) {
         onClose={() => setItineraryOpen(false)}
         origins={ORIGINS}
         selectedIds={selectedIds}
-        places={places}
         onSaveItinerary={handleSaveItinerary}
         generateItineraryFn={api.generateItinerary}
       />

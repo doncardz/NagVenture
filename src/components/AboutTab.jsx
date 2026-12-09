@@ -15,8 +15,8 @@ window.NV.AboutTab = function AboutTab({
   const [barangay, setBarangay] = React.useState("Brgy. Bunga");
   const [highlightValue, setHighlightValue] = React.useState("");
   const [expectation, setExpectation] = React.useState("");
-  const [fee, setFee] = React.useState("TBA");
-  const [openingHours, setOpeningHours] = React.useState("");
+  const [bestTime, setBestTime] = React.useState("");
+  const [bestMonth, setBestMonth] = React.useState("");
 
   const highlightLabelMap = {
     "Tourist Spot": "Historical / Scenic Highlight",
@@ -28,6 +28,7 @@ window.NV.AboutTab = function AboutTab({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim()) return;
+    const defaultTime = category === "Coffee Shop" ? "3:00 PM – 10:00 PM" : "8:00 AM – 4:00 PM";
     await onAddPlace({
       category,
       name: name.trim(),
@@ -35,13 +36,14 @@ window.NV.AboutTab = function AboutTab({
       highlightLabel: highlightLabelMap[category] || "Highlight",
       highlightValue: highlightValue.trim() || "Local Nagcarlan Favorite",
       expectation: expectation.trim() || "Expect warm Nagcarlan hospitality and scenic views.",
-      fee: fee.trim() || "TBA",
-      openingHours: openingHours.trim(),
+      bestTime: bestTime.trim() || defaultTime,
+      bestMonth: bestMonth.trim() || "Nov – May",
     });
     setName("");
     setHighlightValue("");
     setExpectation("");
-    setOpeningHours("");
+    setBestTime("");
+    setBestMonth("");
   };
 
   return (
@@ -67,10 +69,10 @@ window.NV.AboutTab = function AboutTab({
             Created by <strong className="text-cream">Carlo Ventocilla</strong> to showcase the natural beauty, rich heritage, and local hangouts of Nagcarlan, Laguna—making every trip simpler to plan and easier to enjoy.
           </p>
           <ul className="mt-1 space-y-2 text-xs text-cream/90">
-            <li>• <strong>Curated Local Directory:</strong> Tourist landmarks, 9 local coffee shops, 3 restaurants, and 9 natural spring resorts.</li>
-            <li>• <strong>Real Visitor Expectations:</strong> Honest entrance details, photo galleries, and what awaits at every stop.</li>
+            <li>• <strong>Curated Local Directory:</strong> Tourist landmarks, 10 local coffee shops, 3 restaurants, and 9 natural spring resorts.</li>
+            <li>• <strong>Best Time &amp; Season Guides:</strong> Clear recommended visit hours, best months to go, photo galleries, and what awaits at every stop.</li>
             <li>• <strong>Smart Nearest-Stop Order:</strong> Arranges your chosen stops starting with the closest destination along your route.</li>
-            <li>• <strong>Made for Every Traveler:</strong> Ideal for sunset rides, weekend café hopping, or family heritage tours in Nagcarlan.</li>
+            <li>• <strong>Made for Every Traveler:</strong> Ideal for sunset rides, afternoon-to-night café hopping, or family heritage tours in Nagcarlan.</li>
           </ul>
         </div>
       </div>
@@ -123,16 +125,16 @@ window.NV.AboutTab = function AboutTab({
           <div className="grid grid-cols-2 gap-3">
             <input
               type="text"
-              value={fee}
-              onChange={(e) => setFee(e.target.value)}
-              placeholder="Fee (e.g. TBA or Avg. ₱180)"
+              value={bestTime}
+              onChange={(e) => setBestTime(e.target.value)}
+              placeholder={category === "Coffee Shop" ? "Best Time (e.g. 4:00 PM – 10:00 PM)" : "Best Time (e.g. 8:00 AM – 4:00 PM)"}
               className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sage text-xs text-earth focus:outline-none focus:border-moss"
             />
             <input
               type="text"
-              value={openingHours}
-              onChange={(e) => setOpeningHours(e.target.value)}
-              placeholder="Opening Hours (optional)"
+              value={bestMonth}
+              onChange={(e) => setBestMonth(e.target.value)}
+              placeholder="Best Month (e.g. Dec – May)"
               className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sage text-xs text-earth focus:outline-none focus:border-moss"
             />
           </div>
@@ -156,7 +158,7 @@ window.NV.AboutTab = function AboutTab({
                 <div key={t.id} className="rounded-2xl bg-cream border border-sage p-3.5 text-xs">
                   <div className="font-bold text-earth">{t.tripName}</div>
                   <div className="text-earth/75 mt-1">
-                    {t.travelerName} · {t.days || 1} {(t.days || 1) === 1 ? "Day" : "Days"} · {t.stopsCount} stops · {t.budgetLabel || "TBA"}
+                    {t.travelerName} · {t.days || 1} {(t.days || 1) === 1 ? "Day" : "Days"} · {t.stopsCount} stops
                   </div>
                 </div>
               ))

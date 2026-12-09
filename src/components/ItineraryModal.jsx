@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NagVenture — Map-Free Custom Itinerary Modal (Calls api.generateItinerary)
+   NagVenture — Map-Free Custom Itinerary Modal (Fee-Free Nearest-Stop Ordering)
    ========================================================================== */
 window.NV = window.NV || {};
 
@@ -8,13 +8,12 @@ window.NV.ItineraryModal = function ItineraryModal({
   onClose,
   origins,
   selectedIds,
-  places,
   onSaveItinerary,
   generateItineraryFn,
 }) {
+  const { ClockIcon, CalendarIcon } = window.NV;
   const [originCode, setOriginCode] = React.useState("SAN_PABLO");
   const [days, setDays] = React.useState(1);
-  const [strategy, setStrategy] = React.useState("STANDARD");
   const [tripName, setTripName] = React.useState("Nagcarlan Custom Trip");
   const [travelerName, setTravelerName] = React.useState("Carlo & Friends");
   const [plan, setPlan] = React.useState(null);
@@ -30,24 +29,6 @@ window.NV.ItineraryModal = function ItineraryModal({
     return () => { active = false; window.removeEventListener("keydown", onKey); };
   }, [open, selectedIds, originCode, days, generateItineraryFn, onClose]);
 
-  const budgetLabel = React.useMemo(() => {
-    let hasTBA = false;
-    let total = 0;
-    selectedIds.forEach((id) => {
-      const p = places.find((x) => x.id === id);
-      if (!p) return;
-      if (p.fee === "TBA") hasTBA = true;
-      else total += p.unitPrice || 0;
-    });
-    if (strategy === "BARKADA" && selectedIds.length >= 3) total = Math.round(total * 0.9);
-    if (strategy === "STUDENT") total = Math.round(total * 0.85);
-    if (strategy === "FIESTA")  total = Math.round(total * 0.88);
-    if (selectedIds.length === 0) return "₱0";
-    if (total === 0 && hasTBA) return "TBA";
-    if (hasTBA) return `₱${total} + TBA`;
-    return `₱${total}`;
-  }, [selectedIds, places, strategy]);
-
   if (!open) return null;
 
   const handleSave = async (e) => {
@@ -58,9 +39,7 @@ window.NV.ItineraryModal = function ItineraryModal({
       travelerName: travelerName.trim() || "Guest Visitor",
       originCode,
       days,
-      pricingStrategy: strategy,
       stopsCount: selectedIds.length,
-      budgetLabel,
     });
   };
 
@@ -137,8 +116,10 @@ window.NV.ItineraryModal = function ItineraryModal({
                   <strong className="font-serif text-base text-cream">~{plan.totalDriveMinutes} min</strong>
                 </div>
                 <div className="rounded-xl bg-cream/10 p-2.5 text-center">
-                  <span className="block text-[10px] text-sage">Est. Budget</span>
-                  <strong className="font-serif text-base text-cream">{budgetLabel}</strong>
+                  <span className="block text-[10px] text-sage">Planned Stops</span>
+                  <strong className="font-serif text-base text-cream">
+                    {selectedIds.length} {selectedIds.length === 1 ? "Stop" : "Stops"}
+                  </strong>
                 </div>
               </div>
             </div>
@@ -170,32 +151,33 @@ window.NV.ItineraryModal = function ItineraryModal({
                             </span>
                             <span className="font-serif text-sm font-bold text-earth">{leg.place.name}</span>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full bg-sage/65 text-earth text-[11px] font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-sage/65 text-earth text-[11px] font-bold shrink-0">
                             {leg.distanceFromPreviousKm} km · ~{leg.estimatedDriveMinutes}m
                           </span>
                         </div>
                         <div className="text-[11px] text-earth/75 pl-8 mt-1">{leg.directionHint}</div>
+                        {(leg.place.bestTime || leg.place.bestMonth) && (
+                          <div className="flex flex-wrap items-center gap-3 pl-8 mt-1.5 text-[11px] font-semibold text-moss">
+                            {leg.place.bestTime && (
+                              <span className="inline-flex items-center gap-1">
+                                <ClockIcon className="w-3 h-3" />
+                                <span>Best time: {leg.place.bestTime}</span>
+                              </span>
+                            )}
+                            {leg.place.bestMonth && (
+                              <span className="inline-flex items-center gap-1 text-earth/75">
+                                <CalendarIcon className="w-3 h-3 text-moss" />
+                                <span>{leg.place.bestMonth}</span>
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
                 ))}
               </div>
             )}
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="strategySelect" className="text-[11px] font-bold text-earth/80">Trip Rate / Discount</label>
-            <select
-              id="strategySelect"
-              value={strategy}
-              onChange={(e) => setStrategy(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage text-xs text-earth focus:outline-none focus:border-moss"
-            >
-              <option value="STANDARD">Regular Rate</option>
-              <option value="BARKADA">Barkada Bundle (10% Off for 3+ stops)</option>
-              <option value="STUDENT">Student / Senior (15% Off)</option>
-              <option value="FIESTA">Ana Kalang Fiesta Pass (12% Off)</option>
-            </select>
           </div>
 
           <form onSubmit={handleSave} className="pt-4 border-t border-sage flex flex-col gap-3">

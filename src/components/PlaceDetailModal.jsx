@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NagVenture — Scrollable Detail Modal (max-h-[85vh]) + Interactive Mini Gallery
+   NagVenture — Scrollable Detail Modal (max-h-[85vh]) + Best Time/Month + Mini Gallery
    ========================================================================== */
 window.NV = window.NV || {};
 
@@ -10,7 +10,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
   onTogglePlan,
   fallbackImg,
 }) {
-  const { CategoryIcon } = window.NV;
+  const { CategoryIcon, TrophyIcon, ClockIcon, CalendarIcon } = window.NV;
   // null = show the place's main cover image; 0..2 = preview that Mini Gallery extra photo
   const [selectedGalleryIdx, setSelectedGalleryIdx] = React.useState(null);
   const [isOpen, setIsOpen] = React.useState(false);
@@ -40,6 +40,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
   const activePhoto = isViewingExtra
     ? gallery[selectedGalleryIdx]
     : { url: place.image, caption: "Cover Photo", pos: place.photoPos || "center center" };
+  const hasRank = place.rank === 1 || place.rank === 2 || place.rank === 3;
 
   const handleClose = () => {
     setIsOpen(false);
@@ -58,7 +59,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
         aria-labelledby="detailModalTitle"
         className="modal-card-spring w-full max-w-[740px] max-h-[85vh] overflow-y-auto rounded-t-[30px] sm:rounded-[30px] bg-white/95 backdrop-blur-xl border border-sage shadow-sheet transition-colors duration-500"
       >
-        {/* Main Hero Image Preview Area (Starts on Cover Photo; updates when tapping Mini Gallery photos) */}
+        {/* Main Hero Image Preview Area */}
         <div className="relative h-[250px] sm:h-[290px] bg-earth overflow-hidden shrink-0">
           <img
             key={activePhoto.url + String(selectedGalleryIdx)}
@@ -70,15 +71,18 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-earth/80 via-earth/15 to-earth/30 pointer-events-none" />
 
-          {/* Top Frosted Category Identity Badge + Fee Pill + Close Button */}
+          {/* Top Left: Small Trophy Rank Badge + Category Identity Pill | Top Right: Close */}
           <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
+              {hasRank && (
+                <span className={`rank-badge-${place.rank} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold`}>
+                  <TrophyIcon className="w-3.5 h-3.5" />
+                  <span>#{place.rank} Top {place.category}</span>
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-earth border border-sage text-xs font-bold shadow">
                 <CategoryIcon category={place.category} />
                 <span>{place.category}</span>
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-earth/82 backdrop-blur-md text-cream border border-sage/60 text-xs font-bold shadow">
-                {place.fee === "TBA" ? "Entrance: TBA" : place.feeNote ? `${place.fee} · Env. Fee` : place.fee}
               </span>
             </div>
 
@@ -100,7 +104,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
                 {place.name}
               </h2>
               <p className="text-xs font-medium text-cream/90 mt-0.5 drop-shadow-sm">
-                {place.openingHours ? `${place.barangay} · ${place.openingHours}` : place.barangay}
+                {place.barangay} · {place.routeZone}
               </p>
             </div>
 
@@ -154,32 +158,29 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
             <p className="text-xs sm:text-[13px] text-earth leading-relaxed">{place.expectation}</p>
           </div>
 
-          {/* Structured Visitor Info Tiles (Omits Opening Hours when open anytime) */}
-          <div className={`modal-stagger-3 grid gap-2.5 ${place.openingHours ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
-            <div className="rounded-2xl bg-cream/75 border border-sage p-3">
-              <div className="text-[10.5px] text-earth/70">Fee / Rate</div>
-              <div className="text-xs font-bold text-earth mt-0.5">{place.fee}</div>
-              {place.feeNote && (
-                <div className="text-[10.5px] text-moss font-medium leading-snug mt-0.5">{place.feeNote}</div>
-              )}
-            </div>
-            <div className="rounded-2xl bg-cream/75 border border-sage p-3">
-              <div className="text-[10.5px] text-earth/70">Route Zone</div>
-              <div className="text-xs font-bold text-earth mt-0.5">{place.routeZone}</div>
-            </div>
-            {place.openingHours && (
-              <div className="rounded-2xl bg-cream/75 border border-sage p-3">
-                <div className="text-[10.5px] text-earth/70">Opening Hours</div>
-                <div className="text-xs font-bold text-earth mt-0.5">{place.openingHours}</div>
+          {/* Visit Guide Info Tiles (Best Time, Best Month, Route Zone — ZERO Fees) */}
+          <div className="modal-stagger-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="rounded-2xl bg-cream/75 border border-sage p-3.5">
+              <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-moss">
+                <ClockIcon className="w-3.5 h-3.5" />
+                <span>Best Time to Go</span>
               </div>
-            )}
-            <div className="rounded-2xl bg-cream/75 border border-sage p-3">
-              <div className="text-[10.5px] text-earth/70">Category</div>
-              <div className="text-xs font-bold text-earth mt-0.5">{place.category}</div>
+              <div className="text-xs font-bold text-earth mt-1">{place.bestTime || "8:00 AM – 4:00 PM"}</div>
+            </div>
+            <div className="rounded-2xl bg-cream/75 border border-sage p-3.5">
+              <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-moss">
+                <CalendarIcon className="w-3.5 h-3.5" />
+                <span>Best Month to Visit</span>
+              </div>
+              <div className="text-xs font-bold text-earth mt-1">{place.bestMonth || "Nov – May"}</div>
+            </div>
+            <div className="rounded-2xl bg-cream/75 border border-sage p-3.5">
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-earth/70">Route Zone</div>
+              <div className="text-xs font-bold text-earth mt-1">{place.routeZone}</div>
             </div>
           </div>
 
-          {/* Interactive Mini Gallery Section — Strictly 3 Extra Photos of This Spot */}
+          {/* Interactive Mini Gallery Section — Strictly Extra Photos of This Spot */}
           {gallery.length > 0 && (
             <div className="modal-stagger-3 pt-1">
               <div className="flex items-center justify-between mb-2.5">
@@ -191,7 +192,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className={`grid gap-3 ${gallery.length === 1 ? "grid-cols-1" : gallery.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                 {gallery.map((item, idx) => {
                   const isSelected = idx === selectedGalleryIdx;
                   return (
@@ -229,15 +230,12 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
             </div>
           )}
 
-          {/* Footer Action Bar */}
+          {/* Footer Action Bar (Recommended Visit Window — ZERO Fees) */}
           <div className="modal-stagger-4 rounded-2xl bg-cream border border-sage p-4 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-earth/70">Entrance / Rate</div>
-              <div className="font-serif text-2xl font-bold text-earth">{place.fee}</div>
-              {place.feeNote && (
-                <div className="text-xs font-medium text-moss mt-0.5">{place.feeNote}</div>
-              )}
-              <div className="text-[11px] text-earth/75 mt-0.5">{place.category} · {place.barangay}</div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-earth/70">Recommended Visit Window</div>
+              <div className="font-serif text-lg sm:text-xl font-bold text-earth mt-0.5">{place.bestTime || "8:00 AM – 4:00 PM"}</div>
+              <div className="text-xs font-medium text-moss">{place.bestMonth || "Nov – May"} · {place.barangay}</div>
             </div>
 
             <button
