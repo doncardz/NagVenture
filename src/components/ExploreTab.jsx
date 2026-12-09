@@ -212,7 +212,7 @@ window.NV.ExploreTab = function ExploreTab({
                         <span>{p.category}</span>
                       </span>
                       <span className="absolute top-3.5 right-3.5 px-3 py-1.5 rounded-full bg-earth/78 backdrop-blur-md text-cream border border-sage/55 text-[11px] font-bold shadow">
-                        {p.fee === "TBA" ? "Entrance: TBA" : p.fee}
+                        {p.fee === "TBA" ? "Entrance: TBA" : p.feeNote ? `${p.fee} · Env. Fee` : p.fee}
                       </span>
 
                       {/* Bottom Frosted Location & Route Zone Strip */}
@@ -229,7 +229,7 @@ window.NV.ExploreTab = function ExploreTab({
                           {p.name}
                         </h3>
 
-                        {/* OOP Subclass Category-Specific Highlight */}
+                        {/* Category-Specific Highlight */}
                         <div className="px-3.5 py-2.5 rounded-2xl bg-moss/10 border border-moss/35">
                           <div className="text-[10px] font-bold uppercase tracking-wider text-moss">
                             {p.highlightLabel}

@@ -78,7 +78,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
                 <span>{place.category}</span>
               </span>
               <span className="px-3.5 py-1.5 rounded-full bg-earth/82 backdrop-blur-md text-cream border border-sage/60 text-xs font-bold shadow">
-                {place.fee === "TBA" ? "Entrance: TBA" : place.fee}
+                {place.fee === "TBA" ? "Entrance: TBA" : place.feeNote ? `${place.fee} · Env. Fee` : place.fee}
               </span>
             </div>
 
@@ -100,7 +100,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
                 {place.name}
               </h2>
               <p className="text-xs font-medium text-cream/90 mt-0.5 drop-shadow-sm">
-                {place.barangay} · {place.openingHours}
+                {place.openingHours ? `${place.barangay} · ${place.openingHours}` : place.barangay}
               </p>
             </div>
 
@@ -129,7 +129,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
 
         {/* Smoothly Scrollable Body Content */}
         <div className="p-6 sm:p-7 flex flex-col gap-5">
-          {/* Category-Specific OOP Highlight Banner */}
+          {/* Category-Specific Highlight Banner */}
           <div className="modal-stagger-1 rounded-2xl bg-moss/15 border border-moss/40 px-4 py-3.5 flex items-start gap-3">
             <span className="w-9 h-9 rounded-xl bg-moss text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
               <CategoryIcon category={place.category} className="w-4 h-4" />
@@ -154,23 +154,28 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
             <p className="text-xs sm:text-[13px] text-earth leading-relaxed">{place.expectation}</p>
           </div>
 
-          {/* Structured Info Tiles */}
-          <div className="modal-stagger-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {/* Structured Visitor Info Tiles (Omits Opening Hours when open anytime) */}
+          <div className={`modal-stagger-3 grid gap-2.5 ${place.openingHours ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
             <div className="rounded-2xl bg-cream/75 border border-sage p-3">
               <div className="text-[10.5px] text-earth/70">Fee / Rate</div>
               <div className="text-xs font-bold text-earth mt-0.5">{place.fee}</div>
+              {place.feeNote && (
+                <div className="text-[10.5px] text-moss font-medium leading-snug mt-0.5">{place.feeNote}</div>
+              )}
             </div>
             <div className="rounded-2xl bg-cream/75 border border-sage p-3">
               <div className="text-[10.5px] text-earth/70">Route Zone</div>
               <div className="text-xs font-bold text-earth mt-0.5">{place.routeZone}</div>
             </div>
+            {place.openingHours && (
+              <div className="rounded-2xl bg-cream/75 border border-sage p-3">
+                <div className="text-[10.5px] text-earth/70">Opening Hours</div>
+                <div className="text-xs font-bold text-earth mt-0.5">{place.openingHours}</div>
+              </div>
+            )}
             <div className="rounded-2xl bg-cream/75 border border-sage p-3">
-              <div className="text-[10.5px] text-earth/70">Opening Hours</div>
-              <div className="text-xs font-bold text-earth mt-0.5">{place.openingHours}</div>
-            </div>
-            <div className="rounded-2xl bg-cream/75 border border-sage p-3">
-              <div className="text-[10.5px] text-earth/70">OOP Subclass</div>
-              <div className="text-xs font-bold text-earth mt-0.5">{place.oopClass}</div>
+              <div className="text-[10.5px] text-earth/70">Category</div>
+              <div className="text-xs font-bold text-earth mt-0.5">{place.category}</div>
             </div>
           </div>
 
@@ -229,7 +234,10 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-wider text-earth/70">Entrance / Rate</div>
               <div className="font-serif text-2xl font-bold text-earth">{place.fee}</div>
-              <div className="text-[11px] text-earth/75">{place.category} · {place.barangay}</div>
+              {place.feeNote && (
+                <div className="text-xs font-medium text-moss mt-0.5">{place.feeNote}</div>
+              )}
+              <div className="text-[11px] text-earth/75 mt-0.5">{place.category} · {place.barangay}</div>
             </div>
 
             <button

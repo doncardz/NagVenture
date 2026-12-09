@@ -16,7 +16,7 @@ window.NV.AboutTab = function AboutTab({
   const [highlightValue, setHighlightValue] = React.useState("");
   const [expectation, setExpectation] = React.useState("");
   const [fee, setFee] = React.useState("TBA");
-  const [openingHours, setOpeningHours] = React.useState("8:00 AM–5:00 PM");
+  const [openingHours, setOpeningHours] = React.useState("");
 
   const highlightLabelMap = {
     "Tourist Spot": "Historical / Scenic Highlight",
@@ -36,11 +36,12 @@ window.NV.AboutTab = function AboutTab({
       highlightValue: highlightValue.trim() || "Local Nagcarlan Favorite",
       expectation: expectation.trim() || "Expect warm Nagcarlan hospitality and scenic views.",
       fee: fee.trim() || "TBA",
-      openingHours: openingHours.trim() || "8:00 AM–5:00 PM",
+      openingHours: openingHours.trim(),
     });
     setName("");
     setHighlightValue("");
     setExpectation("");
+    setOpeningHours("");
   };
 
   return (
@@ -55,21 +56,21 @@ window.NV.AboutTab = function AboutTab({
             Because Nagcarlan's waterfalls, historic Spanish-era landmarks, local coffee shops, restaurants, and natural spring resorts are spread across 52 barangays, first-time visitors often struggle to figure out where to go first.
           </p>
           <p className="text-sm lg:text-[15px] text-earth/85 leading-relaxed">
-            <strong>NagVenture</strong> solves this by letting tourists browse by category, preview photo galleries and subclass highlights, add stops to their custom trip plan, and generate a structured <strong>custom itinerary</strong> ordered from the nearest stop along the way (<em>"pinakamalapit na madadaanan"</em>).
+            <strong>NagVenture</strong> solves this by letting tourists browse by category, preview photo galleries and curated highlights, add stops to their custom trip plan, and generate a structured <strong>custom itinerary</strong> ordered from the nearest stop along the way (<em>"pinakamalapit na madadaanan"</em>).
           </p>
         </div>
 
         <div className="lg:col-span-5 rounded-[28px] bg-earth text-cream border border-sage shadow-sheet p-6 sm:p-8 flex flex-col items-start gap-3.5">
-          <span className="px-3.5 py-1 rounded-full bg-sage text-earth text-[11px] font-bold">React + Java OOP Architecture</span>
+          <span className="px-3.5 py-1 rounded-full bg-sage text-earth text-[11px] font-bold">Nagcarlan Travel Companion</span>
           <h2 className="font-serif text-3xl font-bold text-cream">Who Built This</h2>
           <p className="text-sm text-sage leading-relaxed">
-            Created by <strong className="text-cream">Carlo Ventocilla</strong> with React + Tailwind CSS, structured to connect seamlessly to a Pure Java OOP + SQLite backend.
+            Created by <strong className="text-cream">Carlo Ventocilla</strong> to showcase the natural beauty, rich heritage, and local hangouts of Nagcarlan, Laguna—making every trip simpler to plan and easier to enjoy.
           </p>
           <ul className="mt-1 space-y-2 text-xs text-cream/90">
-            <li>• <strong>Mock Data Module:</strong> <code className="text-sage">src/data/placesData.js</code> (25 Nagcarlan places)</li>
-            <li>• <strong>API Layer:</strong> <code className="text-sage">src/services/api.js</code> (<code className="text-sage">getPlaces</code>, <code className="text-sage">generateItinerary</code>)</li>
-            <li>• <strong>OOP Subclasses Ready:</strong> <code className="text-sage">Place</code> → TouristSpot, CoffeeShop, Restaurant, Resort</li>
-            <li>• <strong>Zero Backend Lock-In:</strong> Flip <code className="text-sage">USE_BACKEND = true</code> once your Java server runs on port 8080</li>
+            <li>• <strong>Curated Local Directory:</strong> Tourist landmarks, 9 local coffee shops, 3 restaurants, and 9 natural spring resorts.</li>
+            <li>• <strong>Real Visitor Expectations:</strong> Honest entrance details, photo galleries, and what awaits at every stop.</li>
+            <li>• <strong>Smart Nearest-Stop Order:</strong> Arranges your chosen stops starting with the closest destination along your route.</li>
+            <li>• <strong>Made for Every Traveler:</strong> Ideal for sunset rides, weekend café hopping, or family heritage tours in Nagcarlan.</li>
           </ul>
         </div>
       </div>
@@ -131,7 +132,7 @@ window.NV.AboutTab = function AboutTab({
               type="text"
               value={openingHours}
               onChange={(e) => setOpeningHours(e.target.value)}
-              placeholder="Opening Hours"
+              placeholder="Opening Hours (optional)"
               className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sage text-xs text-earth focus:outline-none focus:border-moss"
             />
           </div>

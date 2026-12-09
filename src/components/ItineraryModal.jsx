@@ -184,7 +184,7 @@ window.NV.ItineraryModal = function ItineraryModal({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="strategySelect" className="text-[11px] font-bold text-earth/80">Pricing Strategy</label>
+            <label htmlFor="strategySelect" className="text-[11px] font-bold text-earth/80">Trip Rate / Discount</label>
             <select
               id="strategySelect"
               value={strategy}
