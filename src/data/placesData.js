@@ -254,9 +254,9 @@ export const PLACES_DATA = [
     latitude: 14.1422,
     longitude: 121.4148,
     gallery: [
-      { url: "./images/nagcarlan-cemetery.jpg", caption: "1845 Baroque Brick Archway", pos: "center center" },
-      { url: "./images/nagcarlan-church.jpg", caption: "San Bartolome Heritage Parish", pos: "center 35%" },
-      { url: "./images/nagcarlan-presidencia.jpg", caption: "Historic Casa Presidencia", pos: "center center" },
+      { url: "./images/cemetery-gallery-1.jpg", caption: "Subterranean Crypt & Altar", pos: "center center" },
+      { url: "./images/cemetery-gallery-2.jpg", caption: "Courtyard & Brick Chapel", pos: "center center" },
+      { url: "./images/cemetery-gallery-3.jpg", caption: "Underground Burial Niches", pos: "center center" },
     ],
   },
 

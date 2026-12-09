@@ -71,17 +71,25 @@ window.NV.Navbar = function Navbar({
         </div>
 
         <div className="nav-surface bg-white/88 backdrop-blur-xl border-b border-sage/85 shadow-[0_6px_24px_rgba(101,77,62,0.08)] transition-colors duration-500 ease-in-out">
-          <div className="w-full px-4 sm:px-6 lg:px-12 py-3 flex items-center justify-between gap-3">
-            {/* Left: Brand Wordmark + Live Town Pill */}
+          <div className="w-full px-4 sm:px-6 lg:px-12 py-2 flex items-center justify-between gap-3">
+            {/* Left: Transparent Brand Wordmark Logo + Live Town Pill */}
             <button
               type="button"
               onClick={() => onSwitchTab("home")}
-              className="group flex items-center gap-2.5 text-left focus:outline-none shrink-0"
+              aria-label="NagVenture — Return to Home"
+              className="group flex items-center gap-3 text-left focus:outline-none shrink-0"
             >
-              <span className="nav-wordmark font-serif text-[24px] sm:text-[27px] font-bold tracking-tight text-earth leading-none transition-colors duration-500">
-                Nag<em className="italic font-semibold text-moss group-hover:text-earth transition-colors">Venture</em>
-              </span>
-              <span className="nav-loc-pill hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-sage/90 text-[11px] font-semibold text-earth/85 transition-colors duration-500">
+              <img
+                src="./images/nagventure-wordmark.png"
+                alt="NagVenture — Nagcarlan Nature & Eco-Adventure"
+                className="nav-logo-light h-11 sm:h-[52px] w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]"
+              />
+              <img
+                src="./images/nagventure-wordmark-dark.png"
+                alt="NagVenture — Nagcarlan Nature & Eco-Adventure"
+                className="nav-logo-dark h-11 sm:h-[52px] w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]"
+              />
+              <span className="nav-loc-pill hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-sage/90 text-[11px] font-semibold text-earth/85 transition-colors duration-500">
                 <span className="w-1.5 h-1.5 rounded-full bg-moss animate-pulse" />
                 Nagcarlan, Laguna
               </span>
@@ -192,7 +200,7 @@ window.NV.Navbar = function Navbar({
       )}
 
       {mobileDrawerOpen && (
-        <div id="mobileMenuDrawer" className="mobile-drawer is-open fixed top-[74px] inset-x-3 z-50 lg:hidden">
+        <div id="mobileMenuDrawer" className="mobile-drawer is-open fixed top-[68px] inset-x-3 z-50 lg:hidden">
           <div className="mobile-drawer-panel rounded-[26px] bg-white/95 backdrop-blur-xl border border-sage shadow-sheet p-5 flex flex-col gap-4 transition-colors duration-500">
             <div className="flex items-center justify-between pb-3 border-b border-sage/70">
               <div className="flex items-center gap-2">

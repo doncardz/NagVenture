@@ -615,13 +615,18 @@ html.dark .theme-switch-knob {
   color: #F5EECD;
 }
 
+/* Navbar Brand Logo Light / Dark Instant Swap */
+.nav-logo-light { display: block; }
+.nav-logo-dark  { display: none; }
+html.dark .nav-logo-light { display: none; }
+html.dark .nav-logo-dark  { display: block; }
+
 /* Navbar & Mobile Drawer in Warm Espresso */
 html.dark .nav-surface {
   background: rgba(26, 20, 17, 0.90) !important;
   border-color: #3E322A !important;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
 }
-html.dark .nav-wordmark { color: #F5EECD !important; }
 html.dark .nav-loc-pill,
 html.dark .nav-dock,
 html.dark .nav-icon-btn,

@@ -11,18 +11,18 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
   fallbackImg,
 }) {
   const { CategoryIcon } = window.NV;
-  const [activePhotoIdx, setActivePhotoIdx] = React.useState(0);
+  // null = show the place's main cover image; 0..2 = preview that Mini Gallery extra photo
+  const [selectedGalleryIdx, setSelectedGalleryIdx] = React.useState(null);
   const [isOpen, setIsOpen] = React.useState(false);
 
   const gallery = React.useMemo(() => {
-    if (!place) return [];
-    if (Array.isArray(place.gallery) && place.gallery.length > 0) return place.gallery;
-    return [{ url: place.image, caption: place.name, pos: place.photoPos || "center center" }];
+    if (!place || !Array.isArray(place.gallery)) return [];
+    return place.gallery.slice(0, 3);
   }, [place]);
 
   React.useEffect(() => {
     if (!place) return;
-    setActivePhotoIdx(0);
+    setSelectedGalleryIdx(null);
     const raf = requestAnimationFrame(() => setIsOpen(true));
     const onKey = (e) => {
       if (e.key === "Escape") handleClose();
@@ -36,7 +36,10 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
 
   if (!place) return null;
 
-  const activePhoto = gallery[activePhotoIdx] || gallery[0];
+  const isViewingExtra = selectedGalleryIdx !== null && Boolean(gallery[selectedGalleryIdx]);
+  const activePhoto = isViewingExtra
+    ? gallery[selectedGalleryIdx]
+    : { url: place.image, caption: "Cover Photo", pos: place.photoPos || "center center" };
 
   const handleClose = () => {
     setIsOpen(false);
@@ -55,10 +58,10 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
         aria-labelledby="detailModalTitle"
         className="modal-card-spring w-full max-w-[740px] max-h-[85vh] overflow-y-auto rounded-t-[30px] sm:rounded-[30px] bg-white/95 backdrop-blur-xl border border-sage shadow-sheet transition-colors duration-500"
       >
-        {/* Main Hero Image Preview Area (Updates smoothly when clicking Mini Gallery thumbnails) */}
+        {/* Main Hero Image Preview Area (Starts on Cover Photo; updates when tapping Mini Gallery photos) */}
         <div className="relative h-[250px] sm:h-[290px] bg-earth overflow-hidden shrink-0">
           <img
-            key={activePhoto.url + activePhotoIdx}
+            key={activePhoto.url + String(selectedGalleryIdx)}
             src={activePhoto.url}
             alt={activePhoto.caption || place.name}
             style={{ objectPosition: activePhoto.pos || place.photoPos || "center center" }}
@@ -90,7 +93,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
             </button>
           </div>
 
-          {/* Bottom Title + Active Photo Caption */}
+          {/* Bottom Title + Active Photo Caption / Back to Cover Pill */}
           <div className="absolute bottom-4 inset-x-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 id="detailModalTitle" className="font-serif text-2xl sm:text-3xl font-bold text-white drop-shadow leading-tight">
@@ -100,11 +103,27 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
                 {place.barangay} · {place.openingHours}
               </p>
             </div>
-            {activePhoto.caption && (
-              <span className="px-3 py-1 rounded-full bg-earth/65 backdrop-blur-md border border-cream/30 text-[11px] font-semibold text-cream">
-                {activePhoto.caption} ({activePhotoIdx + 1}/{gallery.length})
-              </span>
-            )}
+
+            <div className="flex items-center gap-2">
+              {isViewingExtra ? (
+                <React.Fragment>
+                  <span className="px-3 py-1 rounded-full bg-earth/70 backdrop-blur-md border border-cream/30 text-[11px] font-semibold text-cream">
+                    {activePhoto.caption} ({selectedGalleryIdx + 1}/{gallery.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedGalleryIdx(null)}
+                    className="px-3 py-1 rounded-full bg-white/90 text-earth border border-sage text-[11px] font-bold hover:bg-cream active:scale-95 transition shadow"
+                  >
+                    ← Cover
+                  </button>
+                </React.Fragment>
+              ) : (
+                <span className="px-3 py-1 rounded-full bg-earth/65 backdrop-blur-md border border-cream/30 text-[11px] font-semibold text-cream">
+                  Cover Photo
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -155,46 +174,55 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
             </div>
           </div>
 
-          {/* Interactive Mini Gallery Section (Click any thumbnail to preview above) */}
-          <div className="modal-stagger-3 pt-1">
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-earth/80">
-                Mini Gallery · Tap photo to preview
-              </span>
-              <span className="text-[11px] font-semibold text-moss">{gallery.length} photos</span>
-            </div>
+          {/* Interactive Mini Gallery Section — Strictly 3 Extra Photos of This Spot */}
+          {gallery.length > 0 && (
+            <div className="modal-stagger-3 pt-1">
+              <div className="flex items-center justify-between mb-2.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-earth/80">
+                  Mini Gallery · Tap photo to preview
+                </span>
+                <span className="text-[11px] font-semibold text-moss">
+                  {gallery.length} extra {gallery.length === 1 ? "photo" : "photos"}
+                </span>
+              </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-              {gallery.map((item, idx) => {
-                const isSelected = idx === activePhotoIdx;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActivePhotoIdx(idx)}
-                    className={`group relative rounded-2xl overflow-hidden border text-left transition-all duration-200 focus:outline-none ${
-                      isSelected
-                        ? "border-moss ring-2 ring-moss/70 scale-[0.98] shadow-md"
-                        : "border-sage opacity-80 hover:opacity-100 hover:border-moss"
-                    }`}
-                  >
-                    <div className="h-[74px] sm:h-[82px] w-full bg-earth overflow-hidden">
-                      <img
-                        src={item.url}
-                        alt={item.caption || `${place.name} photo ${idx + 1}`}
-                        style={{ objectPosition: item.pos || "center center" }}
-                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <div className="px-2 py-1.5 bg-cream text-[10px] font-semibold text-earth truncate">
-                      {item.caption || `View ${idx + 1}`}
-                    </div>
-                  </button>
-                );
-              })}
+              <div className="grid grid-cols-3 gap-3">
+                {gallery.map((item, idx) => {
+                  const isSelected = idx === selectedGalleryIdx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSelectedGalleryIdx(isSelected ? null : idx)}
+                      className={`group relative rounded-2xl overflow-hidden border text-left transition-all duration-200 focus:outline-none ${
+                        isSelected
+                          ? "border-moss ring-2 ring-moss/75 scale-[0.98] shadow-md"
+                          : "border-sage opacity-85 hover:opacity-100 hover:border-moss"
+                      }`}
+                    >
+                      <div className="relative h-[86px] sm:h-[98px] w-full bg-earth overflow-hidden">
+                        <img
+                          src={item.url}
+                          alt={item.caption || `${place.name} photo ${idx + 1}`}
+                          style={{ objectPosition: item.pos || "center center" }}
+                          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        {isSelected && (
+                          <span className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-moss text-white text-[9.5px] font-bold shadow">
+                            Viewing
+                          </span>
+                        )}
+                      </div>
+                      <div className="px-2.5 py-1.5 bg-cream text-[10.5px] font-semibold text-earth truncate">
+                        {item.caption || `View ${idx + 1}`}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Footer Action Bar */}
           <div className="modal-stagger-4 rounded-2xl bg-cream border border-sage p-4 flex flex-wrap items-center justify-between gap-4">
