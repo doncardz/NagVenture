@@ -18,8 +18,19 @@
 import { PLACES_DATA } from "../data/placesData.js?v=20261209f";
 
 const USE_BACKEND  = false;
+const AUTO_CONNECT_JAVA_ITINERARIES = true; // Auto-uses Pure Java HttpServer (:8080) when running, else graceful localStorage fallback
 const API_BASE_URL = "http://localhost:8080/api";
 const SAVED_TRIPS_KEY = "nagventure_saved_trips_v2";
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 900) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 // In-memory working copy while running frontend-only
 let localPlaces = [...PLACES_DATA];
@@ -314,13 +325,17 @@ export async function generateItinerary({
 
 /**
  * Load saved custom itineraries.
- * Backend hook: GET http://localhost:8080/api/itineraries
+ * Automatically connects to Pure Java + SQLite (GET http://localhost:8080/api/itineraries)
+ * when ApiServer is running, with graceful localStorage fallback when running frontend-only.
  */
 export async function getSavedItineraries() {
-  if (USE_BACKEND) {
-    const response = await fetch(`${API_BASE_URL}/itineraries`);
-    if (!response.ok) throw new Error("Failed to load itineraries");
-    return response.json();
+  if (USE_BACKEND || AUTO_CONNECT_JAVA_ITINERARIES) {
+    try {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/itineraries`);
+      if (response.ok) return await response.json();
+    } catch {
+      if (USE_BACKEND) throw new Error("Failed to load itineraries from Java backend");
+    }
   }
   try {
     return JSON.parse(localStorage.getItem(SAVED_TRIPS_KEY) || "[]");
@@ -331,17 +346,21 @@ export async function getSavedItineraries() {
 
 /**
  * Save a custom itinerary.
- * Backend hook: POST http://localhost:8080/api/itineraries
+ * Automatically persists to SQLite via POST http://localhost:8080/api/itineraries
+ * when ApiServer is running, with graceful localStorage fallback offline.
  */
 export async function saveItinerary(record) {
-  if (USE_BACKEND) {
-    const response = await fetch(`${API_BASE_URL}/itineraries`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(record),
-    });
-    if (!response.ok) throw new Error("Failed to save itinerary");
-    return response.json();
+  if (USE_BACKEND || AUTO_CONNECT_JAVA_ITINERARIES) {
+    try {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/itineraries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record),
+      });
+      if (response.ok) return await response.json();
+    } catch {
+      if (USE_BACKEND) throw new Error("Failed to save itinerary to Java backend");
+    }
   }
   const existing = await getSavedItineraries();
   const updated = [record, ...existing];
@@ -351,15 +370,19 @@ export async function saveItinerary(record) {
 
 /**
  * Delete a saved itinerary by ID.
- * Backend hook: DELETE http://localhost:8080/api/itineraries/:id
+ * Automatically deletes from SQLite via DELETE http://localhost:8080/api/itineraries/:id
+ * when ApiServer is running, with graceful localStorage fallback offline.
  */
 export async function deleteItinerary(id) {
-  if (USE_BACKEND) {
-    const response = await fetch(`${API_BASE_URL}/itineraries/${id}`, {
-      method: "DELETE",
-    });
-    if (!response.ok) throw new Error("Failed to delete itinerary");
-    return true;
+  if (USE_BACKEND || AUTO_CONNECT_JAVA_ITINERARIES) {
+    try {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/itineraries/${id}`, {
+        method: "DELETE",
+      });
+      if (response.ok) return true;
+    } catch {
+      if (USE_BACKEND) throw new Error("Failed to delete itinerary from Java backend");
+    }
   }
   const existing = await getSavedItineraries();
   const updated = existing.filter((t) => t.id !== id);

@@ -71,7 +71,7 @@ window.NV.Navbar = function Navbar({
         </div>
 
         <div className="nav-surface bg-white/95 backdrop-blur-xl border-b border-sage/85 shadow-[0_6px_24px_rgba(101,77,62,0.07)] transition-colors duration-500 ease-in-out">
-          <div className="w-full px-4 sm:px-6 lg:px-12 py-2 flex items-center justify-between gap-3">
+          <div className="w-full px-3 sm:px-6 lg:px-12 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-3">
             {/* Left: Transparent Brand Wordmark Logo + Live Town Pill */}
             <button
               type="button"
@@ -82,12 +82,12 @@ window.NV.Navbar = function Navbar({
               <img
                 src="./images/nagventure-wordmark.png"
                 alt="NagVenture — Nagcarlan Nature & Eco-Adventure"
-                className="nav-logo-light h-11 sm:h-[52px] w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]"
+                className="nav-logo-light h-9 sm:h-[52px] w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]"
               />
               <img
                 src="./images/nagventure-wordmark-dark.png"
                 alt="NagVenture — Nagcarlan Nature & Eco-Adventure"
-                className="nav-logo-dark h-11 sm:h-[52px] w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]"
+                className="nav-logo-dark h-9 sm:h-[52px] w-auto object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]"
               />
               <span className="nav-loc-pill hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-sage/90 text-[11px] font-semibold text-earth/85 transition-colors duration-500">
                 <span className="w-1.5 h-1.5 rounded-full bg-moss animate-pulse" />
@@ -164,7 +164,7 @@ window.NV.Navbar = function Navbar({
                 type="button"
                 onClick={onOpenItinerary}
                 aria-label="Open Itinerary"
-                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-moss text-white text-xs font-bold shadow active:scale-95 transition"
+                className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-moss text-white text-[11px] font-bold shadow active:scale-95 transition"
               >
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                   <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
@@ -181,7 +181,7 @@ window.NV.Navbar = function Navbar({
                 aria-controls="mobileMenuDrawer"
                 aria-label="Open navigation menu"
                 onClick={() => setMobileDrawerOpen((v) => !v)}
-                className={`lanzones-menu-btn lg:hidden relative w-11 h-11 rounded-2xl bg-cream border border-sage text-earth shadow-sm hover:bg-sage/45 active:scale-95 transition flex items-center justify-center ${mobileDrawerOpen ? "is-open" : ""}`}
+                className={`lanzones-menu-btn lg:hidden relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-cream border border-sage text-earth shadow-sm hover:bg-sage/45 active:scale-95 transition flex items-center justify-center ${mobileDrawerOpen ? "is-open" : ""}`}
               >
                 <LanzonesButtonIcon />
               </button>

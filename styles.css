@@ -231,9 +231,11 @@
 }
 
 .festive-flip-wrap:hover .flip-face-front,
-.festive-flip-wrap:focus-visible .flip-face-front { transform: rotateX(-88deg) translateY(34%); opacity: 0; }
+.festive-flip-wrap:focus-visible .flip-face-front,
+.festive-flip-wrap.is-flipped .flip-face-front { transform: rotateX(-88deg) translateY(34%); opacity: 0; }
 .festive-flip-wrap:hover .flip-face-back,
-.festive-flip-wrap:focus-visible .flip-face-back { transform: rotateX(0deg) translateY(0); opacity: 1; }
+.festive-flip-wrap:focus-visible .flip-face-back,
+.festive-flip-wrap.is-flipped .flip-face-back { transform: rotateX(0deg) translateY(0); opacity: 1; }
 
 .confetti-layer { position: absolute; inset: -24px -32px; pointer-events: none; overflow: visible; z-index: 5; }
 
@@ -507,6 +509,11 @@
   transform: rotate(-14deg) scale(1.08);
 }
 
+@keyframes mobileDrawerPop {
+  from { opacity: 0; transform: translateY(-12px) scale(0.96); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+}
+
 .mobile-drawer {
   opacity: 0;
   transform: translateY(-10px) scale(0.98);
@@ -516,6 +523,7 @@
 .mobile-drawer.is-open {
   opacity: 1;
   transform: translateY(0) scale(1);
+  animation: mobileDrawerPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Mobile Slide-Up Bottom Sheet for My Trip Plan (< lg) */
@@ -529,7 +537,7 @@
     bottom: 0;
     top: auto !important;
     z-index: 45;
-    max-height: 82vh;
+    max-height: 80vh;
     border-bottom: none;
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
@@ -544,34 +552,107 @@
   }
 }
 
-/* Mobile-First Structural Adjustments (< 768px) */
+/* Mobile-First Compact Fit & Full Animations Preserved (< 768px) */
 @media (max-width: 767px) {
-  .welcome-title { font-size: clamp(30px, 8.6vw, 40px); }
+  /* Compact Typography & Hero Scaling so Welcome Hero Fits Cleanly on Mobile */
+  .welcome-title {
+    font-size: clamp(24px, 7.1vw, 31px);
+    line-height: 1.1;
+  }
 
-  /* Natural smooth touch scrolling on mobile (never over-blur content on short viewports) */
+  .festive-flip-wrap { padding: 2px 4px 2px 0; }
+  .confetti-layer { inset: -16px -14px; }
+
+  /* Preserve Smooth Scroll-Story Entrance & Exit Blur/Scale Animations on Mobile */
   .home-story-section {
-    min-height: auto !important;
+    scroll-margin-top: 58px;
+    min-height: calc(100svh - 58px);
+    transition:
+      opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.52s ease;
   }
-  .home-story-section.is-upcoming,
+
+  .home-story-section.is-in-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+    pointer-events: auto;
+  }
+
+  .home-story-section.is-upcoming {
+    opacity: 0.42;
+    transform: translateY(22px) scale(0.955);
+    transform-origin: center bottom;
+    filter: blur(3.5px);
+    pointer-events: auto;
+  }
+
   .home-story-section.is-passed {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    pointer-events: auto !important;
+    opacity: 0.45;
+    transform: translateY(-16px) scale(0.94);
+    transform-origin: center top;
+    filter: blur(3.5px);
+    pointer-events: auto;
   }
 
+  /* Keep Traveler Preview Staggered Card Entrance Animation Alive on Mobile */
   .expect-card {
-    opacity: 1 !important;
-    transform: none !important;
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  .preview-section.is-in-view .expect-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
+  /* Compact Town History Cards for Phone Widths (360px-430px) */
   .history-card {
-    flex: 0 0 82vw;
-    min-height: 390px;
+    flex: 0 0 76vw;
+    min-height: 315px;
+    border-radius: 20px !important;
+  }
+  .history-card-media { height: 138px !important; }
+  .history-card h3 { font-size: 17px !important; }
+  .history-card p  { font-size: 12px !important; line-height: 1.45 !important; }
+
+  /* Compact Explore Filter Bar, Lanzones Garlands & Place Cards */
+  .lanzones-filter-shell { top: 58px !important; }
+  .lanzones-left  { width: 44px; top: -9px; left: -9px; }
+  .lanzones-right { width: 44px; top: -9px; right: -9px; }
+  .lanzones-top-sprig { width: 94px; top: -12px; left: 36%; }
+  .lanzones-bottom-sprig { width: 72px; bottom: -9px; right: 16%; }
+
+  .filter-pill {
+    padding: 6px 11px !important;
+    font-size: 11px !important;
+    gap: 5px !important;
   }
 
-  .lanzones-left  { width: 58px; top: -11px; left: -12px; }
-  .lanzones-right { width: 58px; top: -11px; right: -12px; }
+  /* Compact Mobile Theme Switch & Navbar Spacing */
+  .theme-switch {
+    transform: scale(0.88);
+    transform-origin: center;
+  }
+
+  /* Compact Roulette Wheel & Center Hub on Small Phones */
+  .roulette-wheel-wrap {
+    width: 248px !important;
+    height: 248px !important;
+  }
+  .roulette-hub-btn {
+    width: 62px !important;
+    height: 62px !important;
+  }
+}
+
+/* Extra-Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .welcome-title { font-size: 22px; }
+  .roulette-wheel-wrap {
+    width: 224px !important;
+    height: 224px !important;
+  }
 }
 
 /* ==================== 9. VIEW TRANSITIONS CIRCULAR DARK MODE REVEAL & WARM ESPRESSO ==================== */

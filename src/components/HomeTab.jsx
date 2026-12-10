@@ -58,7 +58,8 @@ window.NV.HomeTab = function HomeTab({
     return () => document.removeEventListener("click", onDocClick);
   }, []);
 
-  // --- Festive Hover Confetti Burst ---
+  // --- Festive Hover/Tap Confetti Burst & Touch Flip ---
+  const [heroFlipped, setHeroFlipped] = React.useState(false);
   const confettiLayerRef = React.useRef(null);
   const lastBurstRef = React.useRef(0);
 
@@ -430,8 +431,8 @@ window.NV.HomeTab = function HomeTab({
         <BanderitasSvg />
 
         {/* Hero Content Row */}
-        <div className="relative z-[3] flex-1 w-full px-5 md:px-8 lg:px-12 pt-20 pb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
-          <div className="max-w-[740px] flex flex-col items-start gap-5">
+        <div className="relative z-[3] flex-1 w-full px-4 sm:px-5 md:px-8 lg:px-12 pt-11 sm:pt-16 lg:pt-20 pb-3 sm:pb-6 lg:pb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-7 lg:gap-10">
+          <div className="max-w-[740px] flex flex-col items-start gap-2.5 sm:gap-4 lg:gap-5">
             {/* Speaker + Volume + Autoplay Gear Widget */}
             <div ref={musicWidgetRef} id="musicWidget" className="hero-enter hero-enter-1 relative inline-flex flex-col items-start gap-2 z-10">
               <div className="flex flex-wrap items-center gap-2">
@@ -445,7 +446,7 @@ window.NV.HomeTab = function HomeTab({
                     if (musicState.paused && musicState.autoPlay) onTryStartMusic();
                   }}
                   aria-label="Open music controls"
-                  className={`speaker-trigger inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage text-earth text-xs font-bold border border-white/50 shadow-md hover:bg-cream active:scale-95 transition ${!musicState.showOn ? "muted" : ""}`}
+                  className={`speaker-trigger inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-sage text-earth text-[11px] sm:text-xs font-bold border border-white/50 shadow-md hover:bg-cream active:scale-95 transition ${!musicState.showOn ? "muted" : ""}`}
                 >
                   <SpeakerIcon on={musicState.showOn} />
                   <span>{musicState.statusText}</span>
@@ -497,14 +498,18 @@ window.NV.HomeTab = function HomeTab({
               )}
             </div>
 
-            {/* Hover Flip-Down Festive Heading + Confetti Burst */}
+            {/* Hover / Tap Flip-Down Festive Heading + Confetti Burst */}
             <div
               id="heroFlipHeading"
               tabIndex={0}
               onMouseEnter={() => launchConfetti(22)}
               onFocus={() => launchConfetti(18)}
-              aria-label="Mabuhay Nagcarlangin — Hover to flip to Parine Na sa Nagcarlan"
-              className="festive-flip-wrap hero-enter hero-enter-2"
+              onClick={() => {
+                setHeroFlipped((v) => !v);
+                launchConfetti(20);
+              }}
+              aria-label="Mabuhay Nagcarlangin — Hover or tap to flip to Parine Na sa Nagcarlan"
+              className={`festive-flip-wrap hero-enter hero-enter-2 ${heroFlipped ? "is-flipped" : ""}`}
             >
               <div ref={confettiLayerRef} className="confetti-layer" aria-hidden="true">
                 <span className="ambient-confetti ac1" />
@@ -522,58 +527,58 @@ window.NV.HomeTab = function HomeTab({
               </div>
             </div>
 
-            <p className="hero-enter hero-enter-3 text-[15.5px] text-cream/95 leading-relaxed drop-shadow-sm max-w-[640px]">
+            <p className="hero-enter hero-enter-3 text-[13px] sm:text-[15px] lg:text-[15.5px] text-cream/95 leading-snug sm:leading-relaxed drop-shadow-sm max-w-[640px]">
               Welcome to <strong className="text-white">NagVenture</strong>—your tourist itinerary planner designed to help you see all the best places you can visit in Nagcarlan, from scenic tourist spots and cozy coffee shops to natural spring resorts and local restaurants. <strong className="text-white">Parine Na!</strong>
             </p>
 
-            <div className="hero-enter hero-enter-4 flex flex-wrap items-center gap-3 pt-1">
+            <div className="hero-enter hero-enter-4 flex flex-wrap items-center gap-2 sm:gap-3 pt-0.5 sm:pt-1">
               <button
                 type="button"
                 onClick={() => onSwitchTab("explore")}
-                className="px-6 py-3 rounded-full bg-moss text-white text-sm font-bold shadow-md hover:brightness-95 active:scale-[0.98] transition"
+                className="px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-moss text-white text-xs sm:text-sm font-bold shadow-md hover:brightness-95 active:scale-[0.98] transition"
               >
                 Explore Places →
               </button>
               <button
                 type="button"
                 onClick={onOpenItinerary}
-                className="px-6 py-3 rounded-full bg-cream/15 border border-sage text-cream text-sm font-semibold hover:bg-cream/25 active:scale-[0.98] transition backdrop-blur-sm"
+                className="px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-cream/15 border border-sage text-cream text-xs sm:text-sm font-semibold hover:bg-cream/25 active:scale-[0.98] transition backdrop-blur-sm"
               >
                 Create Itinerary
               </button>
             </div>
           </div>
 
-          {/* Right Glass Card: Nagcarlan at a Glance (2x2 Grid on Mobile) */}
-          <aside className="glance-card hero-enter-side w-full lg:w-[340px] shrink-0 rounded-3xl bg-earth/55 border border-sage/70 backdrop-blur-md p-5 sm:p-6 shadow-sheet">
-            <div className="text-[11px] font-bold uppercase tracking-widest text-sage mb-3">Nagcarlan at a Glance</div>
-            <div className="grid grid-cols-2 lg:block gap-2.5 lg:gap-0 lg:divide-y lg:divide-sage/30 text-xs">
-              <div className="p-3 lg:p-0 lg:py-2.5 rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1 lg:gap-3">
-                <span className="text-sage text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Founded</span>
-                <strong className="text-cream text-xs">1571 (Spanish Era)</strong>
+          {/* Right Glass Card: Nagcarlan at a Glance (Compact 2x2 Grid on Mobile) */}
+          <aside className="glance-card hero-enter-side w-full lg:w-[340px] shrink-0 rounded-2xl sm:rounded-3xl bg-earth/55 border border-sage/70 backdrop-blur-md p-3.5 sm:p-5 lg:p-6 shadow-sheet">
+            <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-sage mb-2 sm:mb-3">Nagcarlan at a Glance</div>
+            <div className="grid grid-cols-2 lg:block gap-2 sm:gap-2.5 lg:gap-0 lg:divide-y lg:divide-sage/30 text-xs">
+              <div className="p-2 sm:p-3 lg:p-0 lg:py-2.5 rounded-xl sm:rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-0.5 sm:gap-1 lg:gap-3">
+                <span className="text-sage text-[9px] sm:text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Founded</span>
+                <strong className="text-cream text-[11px] sm:text-xs">1571 (Spanish Era)</strong>
               </div>
-              <div className="p-3 lg:p-0 lg:py-2.5 rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1 lg:gap-3">
-                <span className="text-sage text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Barangays</span>
-                <strong className="text-cream text-xs">52 Scenic Barangays</strong>
+              <div className="p-2 sm:p-3 lg:p-0 lg:py-2.5 rounded-xl sm:rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-0.5 sm:gap-1 lg:gap-3">
+                <span className="text-sage text-[9px] sm:text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Barangays</span>
+                <strong className="text-cream text-[11px] sm:text-xs">52 Scenic Barangays</strong>
               </div>
-              <div className="p-3 lg:p-0 lg:py-2.5 rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1 lg:gap-3">
-                <span className="text-sage text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Signature Fiesta</span>
-                <strong className="text-cream text-xs">Ana Kalang (Oct)</strong>
+              <div className="p-2 sm:p-3 lg:p-0 lg:py-2.5 rounded-xl sm:rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-0.5 sm:gap-1 lg:gap-3">
+                <span className="text-sage text-[9px] sm:text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Signature Fiesta</span>
+                <strong className="text-cream text-[11px] sm:text-xs">Ana Kalang (Oct)</strong>
               </div>
-              <div className="p-3 lg:p-0 lg:pt-2.5 rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1 lg:gap-3">
-                <span className="text-sage text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Landmark</span>
-                <strong className="text-cream text-xs">1845 Underground Cemetery</strong>
+              <div className="p-2 sm:p-3 lg:p-0 lg:pt-2.5 rounded-xl sm:rounded-2xl lg:rounded-none bg-cream/10 lg:bg-transparent flex flex-col lg:flex-row lg:items-center lg:justify-between gap-0.5 sm:gap-1 lg:gap-3">
+                <span className="text-sage text-[9px] sm:text-[10px] lg:text-xs uppercase lg:normal-case font-semibold lg:font-normal">Landmark</span>
+                <strong className="text-cream text-[11px] sm:text-xs">1845 Underground Cemetery</strong>
               </div>
             </div>
           </aside>
         </div>
 
         {/* Bottom Dynamic Landmark Label + Scroll Cue + 5 Clickable Slide Dots */}
-        <div className="hero-enter hero-enter-footer relative z-[3] w-full px-5 md:px-8 lg:px-12 pb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="hero-enter hero-enter-footer relative z-[3] w-full px-4 sm:px-5 md:px-8 lg:px-12 pb-4 sm:pb-6 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
           <span
             id="slideCaption"
             key={activeSlide.id}
-            className="slide-caption-fade px-4 py-1.5 rounded-full bg-earth/65 border border-sage/60 text-cream text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md"
+            className="slide-caption-fade px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-earth/65 border border-sage/60 text-cream text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md"
           >
             {activeSlide.label}
           </span>
@@ -581,7 +586,7 @@ window.NV.HomeTab = function HomeTab({
           <button
             type="button"
             onClick={() => scrollToSection(1)}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-cream/20 border border-cream/55 text-cream text-xs font-bold backdrop-blur-md hover:bg-cream/30 hover:-translate-y-0.5 transition"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-cream/20 border border-cream/55 text-cream text-[11px] sm:text-xs font-bold backdrop-blur-md hover:bg-cream/30 hover:-translate-y-0.5 transition"
           >
             <span>Scroll to Town History</span>
             <span className="scroll-cue-arrow" aria-hidden="true">↓</span>
@@ -606,42 +611,42 @@ window.NV.HomeTab = function HomeTab({
         id="home-history"
         ref={(el) => { sectionRefs.current[1] = el; }}
         aria-label="Town History of Nagcarlan"
-        className={`home-story-section history-section ${sectionStateClass(1)} w-full min-h-[calc(100vh-70px)] px-5 md:px-8 lg:px-12 py-8 flex flex-col justify-between gap-5`}
+        className={`home-story-section history-section ${sectionStateClass(1)} w-full min-h-[calc(100vh-70px)] px-3.5 sm:px-5 md:px-8 lg:px-12 py-5 sm:py-8 flex flex-col justify-between gap-4 sm:gap-5`}
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-          <div className="max-w-[740px] flex flex-col items-start gap-2.5">
-            <span className="px-3.5 py-1 rounded-full bg-sage text-earth text-[11px] font-bold">Town History · Est. 1571</span>
-            <h2 className="font-serif text-3xl lg:text-4xl font-bold text-earth leading-tight">The Rich Heritage of Nagcarlan</h2>
-            <p className="text-sm lg:text-[15px] text-earth/80 leading-relaxed">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-5">
+          <div className="max-w-[740px] flex flex-col items-start gap-1.5 sm:gap-2.5">
+            <span className="px-3 py-0.5 sm:py-1 rounded-full bg-sage text-earth text-[10px] sm:text-[11px] font-bold">Town History · Est. 1571</span>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth leading-tight">The Rich Heritage of Nagcarlan</h2>
+            <p className="text-xs sm:text-sm lg:text-[15px] text-earth/80 leading-relaxed">
               Nestled between the cool foothills of Mt. Banahaw and Mt. Cristobal, Nagcarlan carries over four centuries of Laguna history, faith, and Filipino heroism. Click any chapter to pause &amp; focus—click again to spin.
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <span className="font-serif text-sm font-bold text-earth px-4 py-2 rounded-full bg-white border border-sage shadow-card mr-1">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <span className="font-serif text-xs sm:text-sm font-bold text-earth px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white border border-sage shadow-card mr-0.5 sm:mr-1">
               {String(historyDisplayIdx + 1).padStart(2, "0")} / {String(historyChapters.length).padStart(2, "0")}
             </span>
             <button
               type="button"
               onClick={() => historyApiRef.current.stepCard(-1)}
               aria-label="Previous history card"
-              className="w-11 h-11 rounded-full bg-white border border-sage text-earth shadow-card hover:bg-moss hover:text-white hover:border-moss active:scale-95 transition flex items-center justify-center"
+              className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white border border-sage text-earth shadow-card hover:bg-moss hover:text-white hover:border-moss active:scale-95 transition flex items-center justify-center"
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
             </button>
             <button
               type="button"
               onClick={() => historyApiRef.current.stepCard(1)}
               aria-label="Next history card"
-              className="w-11 h-11 rounded-full bg-white border border-sage text-earth shadow-card hover:bg-moss hover:text-white hover:border-moss active:scale-95 transition flex items-center justify-center"
+              className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white border border-sage text-earth shadow-card hover:bg-moss hover:text-white hover:border-moss active:scale-95 transition flex items-center justify-center"
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
             </button>
           </div>
         </div>
 
-        <div ref={historyViewportRef} className="relative w-full flex-1 flex items-center overflow-hidden py-7">
-          <div ref={historyTrackRef} className="history-carousel-track flex items-stretch gap-7">
+        <div ref={historyViewportRef} className="relative w-full flex-1 flex items-center overflow-hidden py-4 sm:py-7">
+          <div ref={historyTrackRef} className="history-carousel-track flex items-stretch gap-4 sm:gap-7">
             {tripledChapters.map((ch, idx) => {
               const baseIdx = idx % historyChapters.length;
               return (
@@ -712,53 +717,53 @@ window.NV.HomeTab = function HomeTab({
         id="home-preview"
         ref={(el) => { sectionRefs.current[2] = el; }}
         aria-label="Traveler Preview"
-        className={`home-story-section preview-section ${sectionStateClass(2)} w-full min-h-[calc(100vh-70px)] px-5 md:px-8 lg:px-12 py-8 flex flex-col justify-center`}
+        className={`home-story-section preview-section ${sectionStateClass(2)} w-full min-h-[calc(100vh-70px)] px-3.5 sm:px-5 md:px-8 lg:px-12 py-5 sm:py-8 flex flex-col justify-center`}
       >
-        <div className="min-h-[calc(100vh-134px)] rounded-[30px] bg-white border border-sage shadow-card p-6 md:p-8 lg:p-10 flex flex-col justify-between gap-7 transition-colors duration-500">
-          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
-            <div className="max-w-[680px] flex flex-col items-start gap-2">
-              <span className="px-3.5 py-1 rounded-full bg-sage text-earth text-[11px] font-bold">Traveler Preview · What Awaits You</span>
-              <h2 className="font-serif text-3xl lg:text-4xl font-bold text-earth leading-tight">What Visitors Can Expect in Nagcarlan</h2>
-              <p className="text-sm lg:text-[15px] text-earth/80 leading-relaxed">
+        <div className="min-h-[calc(100vh-134px)] rounded-[22px] sm:rounded-[30px] bg-white border border-sage shadow-card p-4 sm:p-6 md:p-8 lg:p-10 flex flex-col justify-between gap-5 sm:gap-7 transition-colors duration-500">
+          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 sm:gap-5">
+            <div className="max-w-[680px] flex flex-col items-start gap-1.5 sm:gap-2">
+              <span className="px-3 py-1 rounded-full bg-sage text-earth text-[10px] sm:text-[11px] font-bold">Traveler Preview · What Awaits You</span>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth leading-tight">What Visitors Can Expect in Nagcarlan</h2>
+              <p className="text-xs sm:text-sm lg:text-[15px] text-earth/80 leading-relaxed">
                 From crisp highland mornings and centuries-old landmarks to cozy cafés and natural spring pools—pick a vibe below to jump straight into Explore.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2">
-                <div className="px-3.5 py-2 rounded-2xl bg-cream border border-sage text-center min-w-[78px]">
-                  <strong className="block font-serif text-lg text-earth leading-tight">52</strong>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-moss">Barangays</span>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-cream border border-sage text-center min-w-[66px] sm:min-w-[78px]">
+                  <strong className="block font-serif text-base sm:text-lg text-earth leading-tight">52</strong>
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-moss">Barangays</span>
                 </div>
-                <div className="px-3.5 py-2 rounded-2xl bg-cream border border-sage text-center min-w-[78px]">
-                  <strong className="block font-serif text-lg text-earth leading-tight">{placesCount}</strong>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-moss">Places</span>
+                <div className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-cream border border-sage text-center min-w-[66px] sm:min-w-[78px]">
+                  <strong className="block font-serif text-base sm:text-lg text-earth leading-tight">{placesCount}</strong>
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-moss">Places</span>
                 </div>
-                <div className="px-3.5 py-2 rounded-2xl bg-cream border border-sage text-center min-w-[78px]">
-                  <strong className="block font-serif text-lg text-earth leading-tight">1571</strong>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-moss">Heritage</span>
+                <div className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-cream border border-sage text-center min-w-[66px] sm:min-w-[78px]">
+                  <strong className="block font-serif text-base sm:text-lg text-earth leading-tight">1571</strong>
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-moss">Heritage</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => onSwitchTab("explore")}
-                className="px-5 py-3 rounded-full bg-moss text-white text-xs font-bold shadow-md hover:brightness-95 active:scale-[0.98] transition"
+                className="px-4 sm:px-5 py-2 sm:py-3 rounded-full bg-moss text-white text-[11px] sm:text-xs font-bold shadow-md hover:brightness-95 active:scale-[0.98] transition"
               >
                 See All Places →
               </button>
             </div>
           </div>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-2 sm:grid sm:grid-cols-2 xl:grid-cols-4 sm:gap-5 sm:overflow-visible sm:pb-0 flex-1">
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 sm:gap-4 pb-2 sm:grid sm:grid-cols-2 xl:grid-cols-4 sm:gap-5 sm:overflow-visible sm:pb-0 flex-1">
             {previewCards.map((card) => (
               <article
                 key={card.title}
                 tabIndex={0}
                 onClick={() => onJumpExploreCategory(card.cat)}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onJumpExploreCategory(card.cat); } }}
-                className="expect-card group shrink-0 w-[82vw] sm:w-auto snap-center rounded-[22px] bg-cream border border-sage shadow-card overflow-hidden flex flex-col cursor-pointer min-h-[350px]"
+                className="expect-card group shrink-0 w-[76vw] sm:w-auto snap-center rounded-[20px] sm:rounded-[22px] bg-cream border border-sage shadow-card overflow-hidden flex flex-col cursor-pointer min-h-[285px] sm:min-h-[350px]"
               >
-                <div className="relative h-[156px] overflow-hidden bg-earth shrink-0">
+                <div className="relative h-[126px] sm:h-[156px] overflow-hidden bg-earth shrink-0">
                   <img
                     src={card.img}
                     alt={card.title}
@@ -767,22 +772,22 @@ window.NV.HomeTab = function HomeTab({
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="history-media-scrim absolute inset-0" />
-                  <span className="expect-float-icon absolute top-3 right-3 w-9 h-9 rounded-2xl bg-white/95 border border-sage text-earth flex items-center justify-center shadow" aria-hidden="true">
+                  <span className="expect-float-icon absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-white/95 border border-sage text-earth flex items-center justify-center shadow" aria-hidden="true">
                     {card.icon}
                   </span>
-                  <span className={`absolute bottom-3 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold shadow ${card.badgeMoss ? "bg-moss text-white" : "bg-sage text-earth"}`}>
+                  <span className={`absolute bottom-2.5 left-3 sm:bottom-3 sm:left-3.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold shadow ${card.badgeMoss ? "bg-moss text-white" : "bg-sage text-earth"}`}>
                     {card.badge}
                   </span>
                 </div>
-                <div className="p-5 flex flex-col justify-between gap-3 flex-1">
-                  <h4 className="font-serif text-xl font-bold text-earth leading-snug">{card.title}</h4>
-                  <p className="text-[13.5px] text-earth/85 leading-relaxed flex-1">{card.desc}</p>
+                <div className="p-3.5 sm:p-5 flex flex-col justify-between gap-2 sm:gap-3 flex-1">
+                  <h4 className="font-serif text-base sm:text-xl font-bold text-earth leading-snug">{card.title}</h4>
+                  <p className="text-xs sm:text-[13.5px] text-earth/85 leading-relaxed flex-1">{card.desc}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {card.tags.map((t) => (
-                      <span key={t} className="px-2.5 py-0.5 rounded-full bg-white border border-sage text-[11px] font-semibold text-earth">{t}</span>
+                      <span key={t} className="px-2 sm:px-2.5 py-0.5 rounded-full bg-white border border-sage text-[10px] sm:text-[11px] font-semibold text-earth">{t}</span>
                     ))}
                   </div>
-                  <div className="pt-2.5 border-t border-sage/80 flex items-center justify-between text-xs font-bold text-moss">
+                  <div className="pt-2 border-t border-sage/80 flex items-center justify-between text-[11px] sm:text-xs font-bold text-moss">
                     <span>{card.cta}</span>
                     <span className="group-hover:translate-x-1.5 transition-transform">→</span>
                   </div>
@@ -791,20 +796,20 @@ window.NV.HomeTab = function HomeTab({
             ))}
           </div>
 
-          <div className="rounded-3xl bg-earth text-cream border border-sage px-7 py-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 shadow-md">
+          <div className="rounded-2xl sm:rounded-3xl bg-earth text-cream border border-sage px-4 sm:px-7 py-4 sm:py-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3.5 sm:gap-5 shadow-md">
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-sage">✦ Parine Na sa Nagcarlan!</span>
-              <h3 className="font-serif text-2xl font-bold text-cream leading-snug">Ready to build your custom Nagcarlan itinerary?</h3>
-              <p className="text-[13px] text-cream/85">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-sage">✦ Parine Na sa Nagcarlan!</span>
+              <h3 className="font-serif text-lg sm:text-2xl font-bold text-cream leading-snug">Ready to build your custom Nagcarlan itinerary?</h3>
+              <p className="text-xs sm:text-[13px] text-cream/85">
                 {selectedPlanCount > 0
                   ? `You currently have ${selectedPlanCount} ${selectedPlanCount === 1 ? "stop" : "stops"} in your Trip Plan—customize or add more anytime.`
                   : "Your Trip Plan is empty—start picking tourist spots, coffee shops, resorts, and restaurants!"}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button type="button" onClick={() => scrollToSection(3)} className="px-4 py-2.5 rounded-full bg-cream/15 border border-sage text-cream text-xs font-semibold hover:bg-cream/25 transition">Can&apos;t Decide? Spin Roulette ↓</button>
-              <button type="button" onClick={onOpenItinerary} className="px-4 py-2.5 rounded-full bg-sage text-earth text-xs font-bold hover:bg-cream transition">Create Itinerary</button>
-              <button type="button" onClick={() => onSwitchTab("explore")} className="px-5 py-2.5 rounded-full bg-moss text-white text-xs font-bold shadow hover:brightness-95 transition">Start Exploring →</button>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+              <button type="button" onClick={() => scrollToSection(3)} className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-cream/15 border border-sage text-cream text-[11px] sm:text-xs font-semibold hover:bg-cream/25 transition">Can&apos;t Decide? Spin Roulette ↓</button>
+              <button type="button" onClick={onOpenItinerary} className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-sage text-earth text-[11px] sm:text-xs font-bold hover:bg-cream transition">Create Itinerary</button>
+              <button type="button" onClick={() => onSwitchTab("explore")} className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-moss text-white text-[11px] sm:text-xs font-bold shadow hover:brightness-95 transition">Start Exploring →</button>
             </div>
           </div>
         </div>
@@ -815,7 +820,7 @@ window.NV.HomeTab = function HomeTab({
         id="home-roulette"
         ref={(el) => { sectionRefs.current[3] = el; }}
         aria-label="Saan Tayo Roulette"
-        className={`home-story-section roulette-section ${sectionStateClass(3)} w-full min-h-[calc(100vh-70px)] px-5 md:px-8 lg:px-12 py-8 flex flex-col justify-center`}
+        className={`home-story-section roulette-section ${sectionStateClass(3)} w-full min-h-[calc(100vh-70px)] px-3.5 sm:px-5 md:px-8 lg:px-12 py-5 sm:py-8 flex flex-col justify-center`}
       >
         <RouletteSection
           places={places}

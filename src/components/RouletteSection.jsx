@@ -213,23 +213,23 @@ window.NV.RouletteSection = function RouletteSection({
   const canSpin = wheelPlaces.length >= 2 && !isSpinning;
 
   return (
-    <div className="min-h-[calc(100vh-134px)] rounded-[30px] bg-white border border-sage shadow-card p-6 md:p-8 lg:p-10 flex flex-col justify-between gap-7 transition-colors duration-500">
+    <div className="min-h-[calc(100vh-134px)] rounded-[22px] sm:rounded-[30px] bg-white border border-sage shadow-card p-4 sm:p-6 md:p-8 lg:p-10 flex flex-col justify-between gap-5 sm:gap-7 transition-colors duration-500">
       {/* Section Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-[660px] flex flex-col items-start gap-2">
-          <span className="px-3.5 py-1 rounded-full bg-sage text-earth text-[11px] font-bold">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5 sm:gap-4">
+        <div className="max-w-[660px] flex flex-col items-start gap-1.5 sm:gap-2">
+          <span className="px-3 py-1 rounded-full bg-sage text-earth text-[10px] sm:text-[11px] font-bold">
             Locals&apos; Mini Feature · Indecisive Mode
           </span>
-          <h2 className="font-serif text-3xl lg:text-4xl font-bold text-earth leading-tight">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth leading-tight">
             &ldquo;Saan Tayo?&rdquo; Roulette
           </h2>
-          <p className="text-sm lg:text-[15px] text-earth/80 leading-relaxed">
+          <p className="text-xs sm:text-sm lg:text-[15px] text-earth/80 leading-relaxed">
             Can&apos;t decide where to hang out in Nagcarlan today? Pick a category, choose which places go on the wheel, and spin—the winning place card opens automatically.
           </p>
         </div>
 
         {/* Per-Category Segmented Pills */}
-        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-cream border border-sage self-start lg:self-end">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-cream border border-sage w-full sm:w-auto self-start lg:self-end">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
             return (
@@ -238,14 +238,14 @@ window.NV.RouletteSection = function RouletteSection({
                 type="button"
                 disabled={isSpinning}
                 onClick={() => handleCategoryChange(cat)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                className={`inline-flex items-center justify-center sm:justify-start gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold transition ${
                   isActive
                     ? "bg-moss text-white shadow-sm"
                     : "text-earth/80 hover:text-earth hover:bg-white/70"
                 } ${isSpinning ? "opacity-60 cursor-not-allowed" : ""}`}
               >
                 <CategoryIcon category={cat} />
-                <span>{cat === "Tourist Spot" ? "Tourist Spots" : `${cat}s`}</span>
+                <span className="truncate">{cat === "Tourist Spot" ? "Tourist Spots" : `${cat}s`}</span>
               </button>
             );
           })}
@@ -253,10 +253,10 @@ window.NV.RouletteSection = function RouletteSection({
       </div>
 
       {/* Main 2-Column Interactive Stage: Left = Wheel, Right = Selectable Given Places */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center flex-1">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center flex-1">
         {/* Left: Roulette Wheel */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center gap-4">
-          <div className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] flex items-center justify-center select-none">
+        <div className="lg:col-span-6 flex flex-col items-center justify-center gap-3.5 sm:gap-4">
+          <div className="roulette-wheel-wrap relative w-[250px] h-[250px] sm:w-[360px] sm:h-[360px] flex items-center justify-center select-none">
             {/* Fixed Top Pointer Triangle */}
             <div
               className={`absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-md ${
@@ -345,7 +345,7 @@ window.NV.RouletteSection = function RouletteSection({
                   onClick={handleSpin}
                   disabled={!canSpin}
                   aria-label="Spin the roulette wheel"
-                  className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] rounded-full border-[3.5px] border-cream shadow-lg flex flex-col items-center justify-center transition-transform ${
+                  className={`roulette-hub-btn absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[64px] h-[64px] sm:w-[82px] sm:h-[82px] rounded-full border-[3.5px] border-cream shadow-lg flex flex-col items-center justify-center transition-transform ${
                     canSpin
                       ? "bg-moss text-white hover:scale-105 active:scale-95 cursor-pointer"
                       : "bg-earth/75 text-cream/80 cursor-not-allowed"

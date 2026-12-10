@@ -1,11 +1,14 @@
-# Compiled Java class files
+# Compiled Java class files & external JARs
 *.class
 *.jar
 *.war
 
-# Local SQLite database files (optional: comment out if you want to track seed DB)
+# Temporary SQLite journal files
 *.db-journal
 *.db-wal
+
+# Local promo capture helper output
+promo-screenshots/
 
 # OS & Editor files
 .DS_Store

@@ -36,16 +36,16 @@ window.NV.AboutTab = function AboutTab({
   };
 
   return (
-    <section id="tab-about" className="tab-panel active px-5 md:px-8 lg:px-12 py-8 flex-col gap-7">
+    <section id="tab-about" className="tab-panel active px-3.5 sm:px-5 md:px-8 lg:px-12 py-5 sm:py-8 flex-col gap-5 sm:gap-7">
       {/* Top Row: Expanded About NagVenture + Who Built This */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
         {/* Left: Expanded About Card */}
-        <div className="lg:col-span-7 rounded-[28px] bg-white border border-sage shadow-card p-6 sm:p-8 flex flex-col justify-between gap-5 transition-colors duration-500">
-          <div className="flex flex-col items-start gap-4">
-            <span className="px-3.5 py-1 rounded-full bg-sage text-earth text-[11px] font-bold">
+        <div className="lg:col-span-7 rounded-[22px] sm:rounded-[28px] bg-white border border-sage shadow-card p-4 sm:p-8 flex flex-col justify-between gap-4 sm:gap-5 transition-colors duration-500">
+          <div className="flex flex-col items-start gap-3 sm:gap-4">
+            <span className="px-3 py-0.5 sm:py-1 rounded-full bg-sage text-earth text-[10px] sm:text-[11px] font-bold">
               About NagVenture
             </span>
-            <h1 className="font-serif text-3xl lg:text-4xl font-bold text-earth leading-tight">
+            <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth leading-tight">
               An Easy, Simple Way to Explore &amp; Plan Your Nagcarlan Trip.
             </h1>
 

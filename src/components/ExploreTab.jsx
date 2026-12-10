@@ -143,7 +143,7 @@ window.NV.ExploreTab = function ExploreTab({
         className="explore-place-card group rounded-[26px] bg-white/95 backdrop-blur-sm border border-sage shadow-card overflow-hidden flex flex-col cursor-pointer"
       >
         {/* Card Hero Photo */}
-        <div className="relative h-[220px] overflow-hidden bg-earth">
+        <div className="relative h-[168px] sm:h-[220px] overflow-hidden bg-earth">
           <img
             src={p.image}
             alt={p.name}
@@ -156,77 +156,77 @@ window.NV.ExploreTab = function ExploreTab({
           <div className="absolute inset-0 bg-gradient-to-t from-earth/75 via-earth/10 to-earth/25 pointer-events-none" />
 
           {/* LEFT SIDE OF CARD: Small Trophy Ranking Indicator + Category Identity Pill */}
-          <div className="absolute top-3.5 left-3.5 flex flex-col items-start gap-1.5">
+          <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 flex flex-col items-start gap-1 sm:gap-1.5">
             {hasRank && (
               <span
                 title={`#${p.rank} Top ${p.category} in Nagcarlan`}
-                className={`rank-badge-${p.rank} inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide`}
+                className={`rank-badge-${p.rank} inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wide`}
               >
-                <TrophyIcon className="w-3.5 h-3.5" />
+                <TrophyIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>#{p.rank} · {rankLabel(p.rank)}</span>
               </span>
             )}
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-earth border border-sage/80 text-[11px] font-bold shadow">
+            <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/90 backdrop-blur-md text-earth border border-sage/80 text-[10px] sm:text-[11px] font-bold shadow">
               <CategoryIcon category={p.category} />
               <span>{p.category}</span>
             </span>
           </div>
 
           {/* Bottom Frosted Location & Route Zone Strip */}
-          <div className="absolute bottom-3 inset-x-3.5 px-3.5 py-2 rounded-2xl bg-earth/55 backdrop-blur-md border border-cream/25 flex items-center justify-between gap-2 text-[11px] text-cream">
+          <div className="absolute bottom-2.5 inset-x-2.5 sm:bottom-3 sm:inset-x-3.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-earth/55 backdrop-blur-md border border-cream/25 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-cream">
             <span className="font-semibold truncate">{p.barangay}</span>
             <span className="text-cream/85 shrink-0">{p.routeZone}</span>
           </div>
         </div>
 
         {/* Card Body: Highlight + Best Time & Best Month + Expectations (ZERO Fees) */}
-        <div className="p-5 flex flex-col justify-between gap-3.5 flex-1">
-          <div className="flex flex-col gap-2.5">
-            <h3 className="font-serif text-[22px] font-bold text-earth leading-snug group-hover:text-moss transition-colors">
+        <div className="p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3.5 flex-1">
+          <div className="flex flex-col gap-2 sm:gap-2.5">
+            <h3 className="font-serif text-[18px] sm:text-[22px] font-bold text-earth leading-snug group-hover:text-moss transition-colors">
               {p.name}
             </h3>
 
             {/* Category-Specific Highlight */}
-            <div className="card-highlight-tile px-3.5 py-2.5 rounded-2xl bg-moss/10 border border-moss/30">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-moss">
+            <div className="card-highlight-tile px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl bg-moss/10 border border-moss/30">
+              <div className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-moss">
                 {p.highlightLabel}
               </div>
-              <div className="text-xs font-bold text-earth mt-0.5 line-clamp-1">
+              <div className="text-[11.5px] sm:text-xs font-bold text-earth mt-0.5 line-clamp-1">
                 {p.highlightValue}
               </div>
             </div>
 
             {/* Best Time & Best Month Grid */}
-            <div className="grid grid-cols-2 gap-2">
-              <div className="card-time-tile px-3 py-2 rounded-2xl bg-cream/90 border border-sage">
-                <div className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-moss">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <div className="card-time-tile px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-cream/90 border border-sage">
+                <div className="inline-flex items-center gap-1 text-[9px] sm:text-[9.5px] font-bold uppercase tracking-wider text-moss">
                   <ClockIcon className="w-3 h-3" />
                   <span>Best Time</span>
                 </div>
-                <div className="text-[11.5px] font-bold text-earth mt-0.5 leading-snug line-clamp-2">
+                <div className="text-[10.5px] sm:text-[11.5px] font-bold text-earth mt-0.5 leading-snug line-clamp-2">
                   {p.bestTimeShort || p.bestTime || "8:00 AM – 4:00 PM"}
                 </div>
               </div>
-              <div className="card-time-tile px-3 py-2 rounded-2xl bg-cream/90 border border-sage">
-                <div className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-moss">
+              <div className="card-time-tile px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-cream/90 border border-sage">
+                <div className="inline-flex items-center gap-1 text-[9px] sm:text-[9.5px] font-bold uppercase tracking-wider text-moss">
                   <CalendarIcon className="w-3 h-3" />
                   <span>Best Month</span>
                 </div>
-                <div className="text-[11.5px] font-bold text-earth mt-0.5 leading-snug line-clamp-2">
+                <div className="text-[10.5px] sm:text-[11.5px] font-bold text-earth mt-0.5 leading-snug line-clamp-2">
                   {p.bestMonthShort || p.bestMonth || "Nov – May"}
                 </div>
               </div>
             </div>
 
             {/* Visitor Expectations Callout */}
-            <div className="card-expect-tile p-3 rounded-2xl bg-cream/75 border border-sage/85">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-earth/75 mb-0.5">What to expect:</div>
-              <p className="text-xs text-earth/90 leading-relaxed line-clamp-2">{p.expectation}</p>
+            <div className="card-expect-tile p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-cream/75 border border-sage/85">
+              <div className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-earth/75 mb-0.5">What to expect:</div>
+              <p className="text-[11.5px] sm:text-xs text-earth/90 leading-relaxed line-clamp-2">{p.expectation}</p>
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-sage/60">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-earth/70 group-hover:text-earth transition">
+          <div className="flex items-center justify-between gap-2.5 sm:gap-3 pt-2 border-t border-sage/60">
+            <span className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] font-semibold text-earth/70 group-hover:text-earth transition">
               <span>Gallery ({photoCount})</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </span>
@@ -239,8 +239,8 @@ window.NV.ExploreTab = function ExploreTab({
               }}
               className={
                 inPlan
-                  ? "px-4 py-2 rounded-full bg-sage text-earth text-xs font-bold hover:brightness-95 active:scale-95 transition"
-                  : "px-4 py-2 rounded-full bg-moss text-white text-xs font-bold shadow hover:brightness-95 active:scale-95 transition"
+                  ? "px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-sage text-earth text-[11px] sm:text-xs font-bold hover:brightness-95 active:scale-95 transition"
+                  : "px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-moss text-white text-[11px] sm:text-xs font-bold shadow hover:brightness-95 active:scale-95 transition"
               }
             >
               {inPlan ? "✓ In Plan" : "+ Add to Plan"}
@@ -253,23 +253,23 @@ window.NV.ExploreTab = function ExploreTab({
 
   return (
     <React.Fragment>
-      <section id="tab-explore" className="tab-panel active px-5 md:px-8 lg:px-12 py-8 flex-col gap-7">
+      <section id="tab-explore" className="tab-panel active px-3.5 sm:px-5 md:px-8 lg:px-12 py-4 sm:py-8 flex-col gap-4 sm:gap-7">
         {/* Explore Header */}
-        <div className="explore-stagger-1 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="explore-stagger-1 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sage/85 text-earth text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-sage/85 text-earth text-[10px] sm:text-[11px] font-bold">
               <CategoryIcon category={categoryFilter === "Top Places" ? "Top Places" : "Tourist Spot"} />
               Discover Nagcarlan · 52 Barangays
             </span>
-            <h1 className="font-serif text-3xl lg:text-4xl font-bold text-earth mt-2 leading-tight">
+            <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth mt-1.5 sm:mt-2 leading-tight">
               Explore Places to Visit
             </h1>
-            <p className="text-sm text-earth/80 mt-1">
+            <p className="text-xs sm:text-sm text-earth/80 mt-0.5 sm:mt-1">
               Browse Nagcarlan's top-ranked destinations, see the best time and month to visit, and tap any card to view its Mini Gallery.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-full bg-white/75 backdrop-blur-md border border-sage text-xs font-semibold text-earth shadow-card">
+          <div className="inline-flex items-center gap-2 self-start md:self-auto px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/85 backdrop-blur-md border border-sage text-[11px] sm:text-xs font-semibold text-earth shadow-card">
             <span className="w-2 h-2 rounded-full bg-moss" />
             <span>
               {categoryFilter === "Top Places"
@@ -280,11 +280,11 @@ window.NV.ExploreTab = function ExploreTab({
         </div>
 
         {/* Sticky Frosted Filter Bar Wrapped with Small Nagcarlan Lanzones */}
-        <div ref={filterShellRef} id="exploreFilterShell" className="lanzones-filter-shell sticky top-[76px] z-30">
+        <div ref={filterShellRef} id="exploreFilterShell" className="lanzones-filter-shell sticky top-[58px] sm:top-[76px] z-30">
           <LanzonesGarlands />
 
-          <div className="lanzones-filter-inner relative z-[2] rounded-[24px] sm:rounded-[26px] bg-white/95 backdrop-blur-xl border border-sage/90 shadow-[0_12px_32px_rgba(101,77,62,0.09)] px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4 transition-colors duration-500">
-            <div id="categoryFilterBar" className="flex items-center flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible gap-2 pb-0.5 md:pb-0 -mx-1 px-1">
+          <div className="lanzones-filter-inner relative z-[2] rounded-[20px] sm:rounded-[26px] bg-white/95 backdrop-blur-xl border border-sage/90 shadow-[0_12px_32px_rgba(101,77,62,0.09)] px-3 sm:px-6 py-2.5 sm:py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 sm:gap-4 transition-colors duration-500">
+            <div id="categoryFilterBar" className="flex items-center flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible gap-1.5 sm:gap-2 pb-0.5 md:pb-0 -mx-1 px-1">
               {categories.map((cat) => {
                 const active = categoryFilter === cat.key;
                 return (
@@ -292,11 +292,11 @@ window.NV.ExploreTab = function ExploreTab({
                     key={cat.key}
                     type="button"
                     onClick={() => setCategoryFilter(cat.key)}
-                    className={`filter-pill shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border border-sage transition-all duration-200 ${active ? "active" : ""}`}
+                    className={`filter-pill shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold border border-sage transition-all duration-200 ${active ? "active" : ""}`}
                   >
                     <CategoryIcon category={cat.key} />
                     <span>{cat.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${active ? "bg-white/25 text-white" : "bg-earth/10 text-earth/75"}`}>
+                    <span className={`text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded-full ${active ? "bg-white/25 text-white" : "bg-earth/10 text-earth/75"}`}>
                       {categoryCounts[cat.key] || 0}
                     </span>
                   </button>
@@ -304,7 +304,7 @@ window.NV.ExploreTab = function ExploreTab({
               })}
             </div>
 
-            <div className="flex items-center gap-2.5 bg-cream/90 border border-sage rounded-full px-4 py-2.5 w-full xl:w-[290px] focus-within:border-moss focus-within:bg-white transition">
+            <div className="flex items-center gap-2 bg-cream/90 border border-sage rounded-full px-3 sm:px-4 py-1.5 sm:py-2.5 w-full xl:w-[290px] focus-within:border-moss focus-within:bg-white transition">
               <svg className="w-4 h-4 text-earth/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20L16.5 16.5" strokeLinecap="round" />
@@ -499,29 +499,29 @@ window.NV.ExploreTab = function ExploreTab({
         </div>
       </section>
 
-      {/* Viewport-Fixed Floating Mobile Bottom Trip Bar (Rendered outside <section> so never trapped!) */}
+      {/* Viewport-Fixed Floating Mobile Bottom Trip Bar (Compact & Never Trapped) */}
       <div
         id="mobileTripBar"
-        className="lg:hidden fixed bottom-3 inset-x-3.5 z-30 rounded-full bg-earth/95 backdrop-blur-xl border border-sage shadow-sheet px-4 py-2.5 flex items-center justify-between gap-3"
+        className="lg:hidden fixed bottom-2.5 inset-x-3 z-30 rounded-full bg-earth/95 backdrop-blur-xl border border-sage shadow-sheet px-3 py-2 flex items-center justify-between gap-2.5"
       >
         <button
           type="button"
           id="openMobileTripSheet"
           onClick={() => setMobileSheetOpen(true)}
-          className="flex items-center gap-2.5 text-left min-w-0"
+          className="flex items-center gap-2 text-left min-w-0"
         >
-          <span className="w-8 h-8 rounded-full bg-moss text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+          <span className="w-7 h-7 rounded-full bg-moss text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
             {selectedItems.length}
           </span>
           <div className="min-w-0">
-            <div className="text-xs font-bold text-cream truncate">My Trip Plan</div>
-            <div className="text-[10px] text-sage truncate">{planSummary}</div>
+            <div className="text-[11.5px] font-bold text-cream truncate leading-tight">My Trip Plan</div>
+            <div className="text-[9.5px] text-sage truncate">{planSummary}</div>
           </div>
         </button>
         <button
           type="button"
           onClick={onOpenItinerary}
-          className="px-4 py-2 rounded-full bg-moss text-white text-xs font-bold shadow shrink-0 active:scale-95 transition"
+          className="px-3.5 py-1.5 rounded-full bg-moss text-white text-[11px] font-bold shadow shrink-0 active:scale-95 transition"
         >
           Itinerary →
         </button>

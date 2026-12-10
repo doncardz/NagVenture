@@ -52,7 +52,7 @@
   </script>
 
   <!-- Custom Animations, View Transitions Dark Mode & Responsive Rules -->
-  <link rel="stylesheet" href="./styles.css?v=20261209i" />
+  <link rel="stylesheet" href="./styles.css?v=20261210a" />
   <link rel="preload" as="image" href="./images/nv-loader.png" />
   <link rel="preload" as="image" href="./images/nv-loader-dark.png" />
 
@@ -61,7 +61,7 @@
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
-<body class="bg-cream text-earth font-sans antialiased overflow-x-hidden selection:bg-moss selection:text-white transition-colors duration-500 ease-in-out">
+<body class="bg-creamtext-earth font-sans antialiased overflow-x-hidden selection:bg-moss selection:text-white transition-colors duration-500 ease-in-out">
 
   <!-- Frosted Blur Loading Overlay (Shown ONLY while page or async data is loading) -->
   <div id="nvLoadingOverlay" class="nv-loading-overlay" role="status" aria-live="polite" aria-label="Loading NagVenture">
@@ -78,7 +78,7 @@
   <!-- 1. Backend-Ready ES Modules: Places Data + API Service Layer -->
   <script type="module">
     import * as data from './src/data/placesData.js?v=20261209f';
-    import * as api from './src/services/api.js?v=20261209f';
+    import * as api from './src/services/api.js?v=20261210b';
 
     window.__NV_MODULES__ = { api, data };
     if (typeof window.__MOUNT_NAGVENTURE__ === 'function') {
@@ -88,13 +88,13 @@
 
   <!-- 2. Modular React Components -->
   <script type="text/babel" src="./src/components/Icons.jsx"></script>
-  <script type="text/babel" src="./src/components/Navbar.jsx?v=20261209i"></script>
-  <script type="text/babel" src="./src/components/PlaceDetailModal.jsx"></script>
+  <script type="text/babel" src="./src/components/Navbar.jsx?v=20261210a"></script>
+  <script type="text/babel" src="./src/components/PlaceDetailModal.jsx?v=20261210a"></script>
   <script type="text/babel" src="./src/components/ItineraryModal.jsx?v=20261209i"></script>
-  <script type="text/babel" src="./src/components/RouletteSection.jsx?v=20261209h"></script>
-  <script type="text/babel" src="./src/components/HomeTab.jsx?v=20261209h"></script>
-  <script type="text/babel" src="./src/components/ExploreTab.jsx?v=20261209i"></script>
-  <script type="text/babel" src="./src/components/AboutTab.jsx?v=20261209g"></script>
+  <script type="text/babel" src="./src/components/RouletteSection.jsx?v=20261210a"></script>
+  <script type="text/babel" src="./src/components/HomeTab.jsx?v=20261210b"></script>
+  <script type="text/babel" src="./src/components/ExploreTab.jsx?v=20261210a"></script>
+  <script type="text/babel" src="./src/components/AboutTab.jsx?v=20261210a"></script>
   <script type="text/babel" src="./src/App.jsx?v=20261209i"></script>
 
   <!-- 3. Safe Mount Bootstrap (Waits for Both ES Modules and JSX Components) -->

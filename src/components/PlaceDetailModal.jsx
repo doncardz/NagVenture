@@ -60,7 +60,7 @@ window.NV.PlaceDetailModal = function PlaceDetailModal({
         className="modal-card-spring w-full max-w-[740px] max-h-[85vh] overflow-y-auto rounded-t-[30px] sm:rounded-[30px] bg-white/95 backdrop-blur-xl border border-sage shadow-sheet transition-colors duration-500"
       >
         {/* Main Hero Image Preview Area */}
-        <div className="relative h-[250px] sm:h-[290px] bg-earth overflow-hidden shrink-0">
+        <div className="relative h-[196px] sm:h-[290px] bg-earth overflow-hidden shrink-0">
           <img
             key={activePhoto.url + String(selectedGalleryIdx)}
             src={activePhoto.url}
